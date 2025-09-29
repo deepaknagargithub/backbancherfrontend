@@ -27,16 +27,16 @@ export default function MachineTable({
       header: "Machine Name",
       cell: (info) => info.getValue(),
     },
-    {
-      accessorKey: "materials",
-      header: "Materials Required",
-      cell: (info) => (info.getValue() as string[]).join(", "),
-    },
-    {
-      accessorKey: "maxMaterialCart",
-      header: "Max Material Cart",
-      cell: (info) => info.getValue(),
-    },
+    // {
+    //   accessorKey: "materials",
+    //   header: "Materials Required",
+    //   cell: (info) => (info.getValue() as string[]).join(", "),
+    // },
+    // {
+    //   accessorKey: "maxMaterialCart",
+    //   header: "Max Material Cart",
+    //   cell: (info) => info.getValue(),
+    // },
     {
       id: "actions",
       header: "Actions",

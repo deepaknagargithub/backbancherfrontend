@@ -18,26 +18,26 @@ export const machineApi = createApi({
   endpoints: (builder) => ({
     // GET list of machines
     getMachines: builder.query<any, void>({
-      query: () => "/api/v1/machines",
+      query: () => "api/v1/machines",
       providesTags: ["Machine"],
     }),
 
     // GET all machines (including soft-deleted or hidden ones)
     getAllMachines: builder.query<Machine[], void>({
-      query: () => "/api/v1/machines/all",
+      query: () => "api/v1/machines/all",
       providesTags: ["Machine"],
     }),
 
     // GET machine by ID
     getMachineById: builder.query<Machine, number>({
-      query: (id) => `/api/v1/machines/${id}`,
+      query: (id) => `api/v1/machines/${id}`,
       providesTags: (_res, _err, id) => [{ type: "Machine", id }],
     }),
 
     // POST create
     createMachine: builder.mutation<Machine, Partial<Machine>>({
       query: (body) => ({
-        url: "/machines",
+        url: "machines",
         method: "POST",
         body,
       }),
@@ -50,7 +50,7 @@ export const machineApi = createApi({
       { id: number; data: Partial<Machine> }
     >({
       query: ({ id, data }) => ({
-        url: `/api/v1/machines/${id}`,
+        url: `api/v1/machines/${id}`,
         method: "PUT",
         body: data,
       }),
@@ -63,7 +63,7 @@ export const machineApi = createApi({
     // DELETE (soft delete)
     deleteMachine: builder.mutation<{ success: boolean }, number>({
       query: (id) => ({
-        url: `/api/v1/machines/${id}`,
+        url: `api/v1/machines/${id}`,
         method: "DELETE",
       }),
       invalidatesTags: (_res, _err, id) => [{ type: "Machine", id }, "Machine"],
