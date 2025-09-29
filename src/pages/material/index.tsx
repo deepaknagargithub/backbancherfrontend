@@ -1,0 +1,75 @@
+import { Button } from "@/components/ui/button";
+import MaterialFormDialog from "./components/materialFormDialog";
+import MaterialTable from "./components/materialTable";
+import {
+  useGetMaterialsQuery,
+  useCreateMaterialMutation,
+  useUpdateMaterialMutation,
+  useDeleteMaterialMutation,
+} from "@/redux/slice/api/material/materialApi";
+import { useState } from "react";
+
+export default function MaterialMaster() {
+  const { data: materials, isLoading } = useGetMaterialsQuery();
+  const [createMaterial] = useCreateMaterialMutation();
+  const [updateMaterial] = useUpdateMaterialMutation();
+  const [deleteMaterial] = useDeleteMaterialMutation();
+
+  const [openForm, setOpenForm] = useState(false);
+  const [editingMaterial, setEditingMaterial] = useState<any | null>(null);
+
+  // 🔹 Separate handlers
+  const handleCreate = async (material: any) => {
+    console.log(material);
+    await createMaterial(material);
+    setOpenForm(false);
+  };
+
+  const handleUpdate = async (material: any) => {
+    await updateMaterial({
+      material_id: editingMaterial.material_id,
+      material,
+    });
+    setOpenForm(false);
+  };
+
+  const handleEdit = (material: any) => {
+    setEditingMaterial(material);
+    setOpenForm(true);
+  };
+
+  const handleDelete = async (material: any) => {
+    await deleteMaterial(material.material_id);
+  };
+
+  if (isLoading) return <p className="p-6">Loading materials...</p>;
+
+  return (
+    <div className="p-6">
+      <div className="flex justify-end mb-4">
+        <Button
+          onClick={() => {
+            setEditingMaterial(null); // means "Add"
+            setOpenForm(true);
+          }}
+        >
+          Add Material
+        </Button>
+      </div>
+
+      <MaterialTable
+        data={materials?.data ?? []}
+        onEdit={handleEdit}
+        onDelete={handleDelete}
+      />
+
+      <MaterialFormDialog
+        open={openForm}
+        onClose={() => setOpenForm(false)}
+        // 🔹 Pass correct handler depending on mode
+        onSave={editingMaterial ? handleUpdate : handleCreate}
+        initialData={editingMaterial}
+      />
+    </div>
+  );
+}
