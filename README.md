@@ -1,6 +1,4 @@
-# 📦 Content Authoring
-
-The **Content Authoring** module supports the creation and structuring of technical content across after-sales domains such as **Parts**, **Service**, and **Training**. It processes inputs in varied formats and converts them into structured, user-friendly outputs for publication.
+# 📦 kanban
 
 <br />
 
