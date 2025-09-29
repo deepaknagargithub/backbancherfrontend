@@ -14,13 +14,13 @@ RUN npm run build
 FROM nginx:alpine
 
 # Copy the built app
-COPY --from=build /app/dist /usr/share/nginx/html/content
+COPY --from=build /app/dist /usr/share/nginx/html/
 
 # Copy clean server block config
 COPY default.conf /etc/nginx/conf.d/default.conf
 
 # Expose the app port
-EXPOSE 8002
+EXPOSE 8054
 
 # Start NGINX in foreground
 CMD ["nginx", "-g", "daemon off;"]
