@@ -2,7 +2,7 @@ import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import { encodeFormData } from "@/utils/encodeFormData";
 
 //Types
-import {  LoginRequest, LogoutResponse } from "./types";
+import { LoginRequest, LogoutResponse } from "./types";
 
 export const authApi = createApi({
   reducerPath: "authApi",
@@ -17,7 +17,7 @@ export const authApi = createApi({
   endpoints: (builder) => ({
     login: builder.mutation<any, LoginRequest>({
       query: (credentials) => ({
-        url: "/api/v1/users/login",
+        url: "api/v1/users/login",
         method: "POST",
         body: encodeFormData(credentials),
       }),

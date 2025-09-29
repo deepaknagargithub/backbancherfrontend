@@ -9,18 +9,18 @@ export const userApi = createApi({
   endpoints: (builder) => ({
     // Get all users
     getUsers: builder.query<User[], void>({
-      query: () => "/api/v1/users",
+      query: () => "api/v1/users",
     }),
 
     // Get user by ID
     getUserById: builder.query<User, number>({
-      query: (id) => `/api/v1/users/${id}`,
+      query: (id) => `api/v1/users/${id}`,
     }),
 
     // Create new user
     createUser: builder.mutation<any, any>({
       query: (body) => ({
-        url: "/api/v1/users",
+        url: "api/v1/users",
         method: "POST",
         body,
       }),
@@ -29,7 +29,7 @@ export const userApi = createApi({
     // Update user (partial, no password)
     updateUser: builder.mutation<User, any>({
       query: ({ id, data }) => ({
-        url: `/api/v1/users/${id}`,
+        url: `api/v1/users/${id}`,
         method: "PUT",
         body: data,
       }),
@@ -41,7 +41,7 @@ export const userApi = createApi({
       { id: number; password: string }
     >({
       query: ({ id, password }) => ({
-        url: `/api/v1/users/${id}`,
+        url: `api/v1/users/${id}`,
         method: "PATCH",
         body: { password },
       }),
@@ -50,7 +50,7 @@ export const userApi = createApi({
     // Delete user
     deleteUser: builder.mutation<{ success: boolean; id: number }, number>({
       query: (id) => ({
-        url: `/api/v1/users/${id}`,
+        url: `api/v1/users/${id}`,
         method: "DELETE",
       }),
     }),
