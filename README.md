@@ -6,7 +6,7 @@ The **Content Authoring** module supports the creation and structuring of techni
 
 ## 📁 Project Structure
 
-### `contentAuthoring/`
+### `cnp2398-frontend/`
 
 ```
 ├── public/                    # Static assets
@@ -54,7 +54,7 @@ The **Content Authoring** module supports the creation and structuring of techni
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/VECV-SPINE/frontend-portal.git
+git clone http://ec2-52-7-13-83.compute-1.amazonaws.com/deepkumarsaha/cnp2398-frontend.git
 ```
 
 > 🔧 Always take the `develpment` branch for latest code.
@@ -62,7 +62,7 @@ git clone https://github.com/VECV-SPINE/frontend-portal.git
 ### 2. Navigate to the Project
 
 ```bash
-cd contentAuthoring
+cd cnp2398-frontend
 ```
 
 ### 3. Install Dependencies
