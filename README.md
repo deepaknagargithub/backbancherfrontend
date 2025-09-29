@@ -6,7 +6,7 @@ The **Content Authoring** module supports the creation and structuring of techni
 
 ## 📁 Project Structure
 
-### `cnp2398-frontend/`
+### `/`
 
 ```
 ├── public/                    # Static assets
