@@ -1,82 +1,43 @@
-import { useEffect, useState } from "react";
-import { addMinutes } from "date-fns";
 import { ColumnDef } from "@tanstack/react-table";
-import GlobalTable from "@/components/core/table"; // adjust path
+import GlobalTable from "@/components/core/table";
+import { useGetFactoryDisplayQuery } from "@/redux/slice/api/dashboard/dashboardApi";
 
-type RefillRequest = {
-  id: number;
-  lineName: string;
-  materialsNeeded: string[];
-  timeRemaining: number; // in minutes
-  requestTime: Date;
-};
-
-// Dummy data generator
-const generateDummyRequests = (): RefillRequest[] => {
-  const lines = ["K-10 Line A", "K-10 Line B", "K-12 Line C", "K-14 Line D"];
-  const materials = ["Steel", "Plastic", "Aluminum", "Copper"];
-  return Array.from({ length: 10 }).map((_, i) => {
-    const time = Math.floor(Math.random() * 240); // 0–240 minutes
-    return {
-      id: i + 1,
-      lineName: lines[Math.floor(Math.random() * lines.length)],
-      materialsNeeded: [
-        materials[Math.floor(Math.random() * materials.length)],
-      ],
-      timeRemaining: time,
-      requestTime: addMinutes(new Date(), -Math.floor(Math.random() * 60)),
-    };
-  });
+type FactoryDisplayItem = {
+  machineId: number;
+  machineName: string;
+  materialName: string;
+  remain: number;
 };
 
 const Dashboard = () => {
-  const [requests, setRequests] = useState<RefillRequest[]>(
-    generateDummyRequests()
-  );
-
-  // Auto-refresh every 30s
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setRequests(generateDummyRequests());
-    }, 30000);
-    return () => clearInterval(interval);
-  }, []);
+  // 🔥 Fetch data from API
+  const { data, error, isLoading } = useGetFactoryDisplayQuery();
 
   // Table columns
-  const columns: ColumnDef<RefillRequest>[] = [
+  const columns: ColumnDef<FactoryDisplayItem>[] = [
     {
       header: "Line",
-      accessorKey: "lineName",
+      accessorKey: "machine_name",
     },
     {
-      header: "Material(s) Needed",
-      accessorFn: (row) => row.materialsNeeded.join(", "),
+      header: "Material Needed",
+      accessorKey: "material_name",
     },
     {
       header: "Time Remaining",
-      accessorFn: (row) =>
-        row.timeRemaining < 60
-          ? `${row.timeRemaining} min`
-          : `${Math.floor(row.timeRemaining / 60)} hr ${
-              row.timeRemaining % 60
-            } min`,
-    },
-    {
-      header: "Time of Request",
-      accessorFn: (row) =>
-        row.requestTime.toLocaleTimeString([], {
-          hour: "2-digit",
-          minute: "2-digit",
-        }),
+      accessorKey: "remaining_time",
     },
   ];
 
-  // Custom row coloring
-  const getRowColor = (row: RefillRequest) => {
-    if (row.timeRemaining < 60) return "bg-red-600 text-white border";
-    if (row.timeRemaining <= 120) return "bg-orange-500 text-white border";
+  // Custom row coloring based on remain
+  const getRowColor = (row: FactoryDisplayItem) => {
+    if (row.remain < 60) return "bg-red-600 text-white border";
+    if (row.remain <= 120) return "bg-orange-500 text-white border";
     return "bg-green-600 text-white border";
   };
+
+  if (isLoading) return <div className="p-4">Loading dashboard…</div>;
+  if (error) return <div className="p-4 text-red-500">Failed to load data</div>;
 
   return (
     <div className="p-4">
@@ -86,8 +47,10 @@ const Dashboard = () => {
       </h2>
 
       {/* Global Table */}
-      <GlobalTable<RefillRequest>
-        data={[...requests].sort((a, b) => a.timeRemaining - b.timeRemaining)} // keep top urgent first
+      <GlobalTable<FactoryDisplayItem>
+        data={[...(data?.data || [])]
+          .sort((a, b) => a.remain - b.remain)
+          .slice(0, 10)}
         columns={columns}
         enableSearch={false}
         enableSort={false}
@@ -101,4 +64,5 @@ const Dashboard = () => {
     </div>
   );
 };
+
 export default Dashboard;

@@ -8,10 +8,12 @@ import { userApi } from "../slice/api/user/userApi";
 import { materialApi } from "../slice/api/material/materialApi";
 import { machineMaterialApi } from "../slice/api/machineMaterial/machineMaterialApi";
 import { machineApi } from "../slice/api/machine/machineApi";
+import { dashboardApi } from "../slice/api/dashboard/dashboardApi";
 
 export const store = configureStore({
   reducer: {
     auth: authSlice,
+    [dashboardApi.reducerPath]: dashboardApi.reducer,
     [authApi.reducerPath]: authApi.reducer,
     [userApi.reducerPath]: userApi.reducer,
     [materialApi.reducerPath]: materialApi.reducer,
@@ -24,7 +26,8 @@ export const store = configureStore({
       .concat(userApi.middleware)
       .concat(materialApi.middleware)
       .concat(machineApi.middleware)
-      .concat(machineMaterialApi.middleware),
+      .concat(machineMaterialApi.middleware)
+      .concat(dashboardApi.middleware),
 });
 
 export type RootState = ReturnType<typeof store.getState>;

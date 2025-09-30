@@ -10,47 +10,29 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 type Machine = {
-  id: number;
-  name: string;
-  materialsRequired: string[];
-  maxMaterialCart: number;
+  machine_name: string;
 };
-
-interface MachineFormDialogProps {
-  open: boolean;
-  onClose: () => void;
-  onSave: (machine: Machine) => void;
-  initialData?: Machine | null;
-}
 
 export default function MachineFormDialog({
   open,
   onClose,
   onSave,
   initialData,
-}: MachineFormDialogProps) {
-  const [name, setName] = useState("");
-  const [materials, setMaterials] = useState("");
-  const [maxCart, setMaxCart] = useState(0);
+}: any) {
+  const [machine_name, setmachineName] = useState("");
 
   useEffect(() => {
     if (initialData) {
-      setName(initialData.name);
-      setMaterials(initialData.materialsRequired.join(", "));
-      setMaxCart(initialData.maxMaterialCart);
+      setmachineName(initialData.machine_name);
     } else {
-      setName("");
-      setMaterials("");
-      setMaxCart(0);
+      setmachineName("");
     }
   }, [initialData]);
 
   const handleSubmit = () => {
     const machine: Machine = {
-      id: initialData?.id ?? Date.now(), // fallback ID
-      name,
-      materialsRequired: materials.split(",").map((m) => m.trim()),
-      maxMaterialCart: Number(maxCart),
+      // only include id for update
+      machine_name,
     };
 
     onSave(machine);
@@ -65,24 +47,15 @@ export default function MachineFormDialog({
             {initialData ? "Edit Machine" : "Add Machine"}
           </DialogTitle>
         </DialogHeader>
+
         <div className="space-y-4">
           <Input
             placeholder="Machine Name"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-          />
-          <Input
-            placeholder="Materials (comma separated)"
-            value={materials}
-            onChange={(e) => setMaterials(e.target.value)}
-          />
-          <Input
-            type="number"
-            placeholder="Max Material Cart"
-            value={maxCart}
-            onChange={(e) => setMaxCart(Number(e.target.value))}
+            value={machine_name}
+            onChange={(e) => setmachineName(e.target.value)}
           />
         </div>
+
         <div className="flex justify-end mt-4 gap-2">
           <Button variant="outline" onClick={onClose}>
             Cancel

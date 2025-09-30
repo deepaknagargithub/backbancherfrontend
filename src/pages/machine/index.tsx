@@ -13,13 +13,12 @@ import {
 } from "@/redux/slice/api/machine/machineApi";
 
 type Machine = {
-  id: number;
+  id?: number; // optional for create
   name: string;
-  materialsRequired: string[];
-  maxMaterialCart: number;
 };
+
 const MachineManagement = () => {
-  // Fetch machines from API
+  // Fetch machines
   const { data: machines = [], isLoading } = useGetMachinesQuery();
 
   // Mutations
@@ -27,34 +26,46 @@ const MachineManagement = () => {
   const [updateMachine] = useUpdateMachineMutation();
   const [deleteMachine] = useDeleteMachineMutation();
 
-  // Local UI state
+  // Local state
   const [openForm, setOpenForm] = useState(false);
-  const [editingMachine, setEditingMachine] = useState<Machine | null>(null);
+  const [editingMachine, setEditingMachine] = useState<any>(null);
 
-  // Save (create or update)
-  const handleSave = async (machine: Machine) => {
+  // CREATE
+  const handleCreate = async (machine: any) => {
     try {
-      if (machine.id) {
-        await updateMachine({ id: machine.id, data: machine }).unwrap();
-      } else {
-        await createMachine(machine).unwrap();
-      }
+      await createMachine({ machine_name: machine.machine_name }).unwrap();
       setOpenForm(false);
     } catch (err) {
-      console.error("Save failed:", err);
+      console.error("Create failed:", err);
     }
   };
 
-  // Edit
+  // UPDATE
+  const handleUpdate = async (machine: any) => {
+    console.log(editingMachine);
+    try {
+      await updateMachine({
+        id: editingMachine?.machine_id,
+        data: { machine_name: machine.machine_name },
+      }).unwrap();
+      setOpenForm(false);
+    } catch (err) {
+      console.error("Update failed:", err);
+    }
+  };
+
+  // EDIT
   const handleEdit = (machine: Machine) => {
     setEditingMachine(machine);
     setOpenForm(true);
   };
 
-  // Delete
-  const handleDelete = async (machine: Machine) => {
+  // DELETE
+  const handleDelete = async (machine: any) => {
     try {
-      await deleteMachine(machine.id).unwrap();
+      if (machine.machine_id) {
+        await deleteMachine(machine.machine_id).unwrap();
+      }
     } catch (err) {
       console.error("Delete failed:", err);
     }
@@ -84,10 +95,11 @@ const MachineManagement = () => {
       <MachineFormDialog
         open={openForm}
         onClose={() => setOpenForm(false)}
-        onSave={handleSave}
+        onSave={editingMachine ? handleUpdate : handleCreate}
         initialData={editingMachine}
       />
     </div>
   );
 };
+
 export default MachineManagement;

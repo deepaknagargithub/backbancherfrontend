@@ -35,9 +35,9 @@ export const machineApi = createApi({
     }),
 
     // POST create
-    createMachine: builder.mutation<Machine, Partial<Machine>>({
+    createMachine: builder.mutation<Machine, any>({
       query: (body) => ({
-        url: "machines",
+        url: "api/v1/machines",
         method: "POST",
         body,
       }),
@@ -45,10 +45,7 @@ export const machineApi = createApi({
     }),
 
     // PUT update
-    updateMachine: builder.mutation<
-      Machine,
-      { id: number; data: Partial<Machine> }
-    >({
+    updateMachine: builder.mutation<Machine, { id: number; data: any }>({
       query: ({ id, data }) => ({
         url: `api/v1/machines/${id}`,
         method: "PUT",

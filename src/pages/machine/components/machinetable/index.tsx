@@ -50,13 +50,6 @@ export default function MachineTable({
             <Button size="sm" variant="outline" onClick={() => onDelete(user)}>
               Delete
             </Button>
-            <Button
-              size="sm"
-              variant="outline"
-              // onClick={() => onChangePassword(user)}
-            >
-              Change Password
-            </Button>
           </div>
         );
       },
