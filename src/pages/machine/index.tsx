@@ -12,15 +12,13 @@ import {
   useDeleteMachineMutation,
 } from "@/redux/slice/api/machine/machineApi";
 
-
 type Machine = {
   id: number;
   name: string;
   materialsRequired: string[];
   maxMaterialCart: number;
 };
-
-export default function MachineManagement() {
+const MachineManagement = () => {
   // Fetch machines from API
   const { data: machines = [], isLoading } = useGetMachinesQuery();
 
@@ -91,4 +89,5 @@ export default function MachineManagement() {
       />
     </div>
   );
-}
+};
+export default MachineManagement;

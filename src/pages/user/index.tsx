@@ -20,7 +20,7 @@ import UserDialog from "./components/userformdialog";
 // Match API User type (password can be optional)
 type User = ApiUser;
 
-export default function UserManagement() {
+const UserManagement=()=> {
   // Query
   const { data: users = [], isLoading, refetch } = useGetUsersQuery();
 
@@ -197,3 +197,4 @@ export default function UserManagement() {
     </div>
   );
 }
+export default UserManagement

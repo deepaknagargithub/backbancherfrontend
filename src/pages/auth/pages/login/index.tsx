@@ -19,7 +19,7 @@ const loginSchema = z.object({
 // ✅ Infer Type from schema
 type LoginFormValues = z.infer<typeof loginSchema>;
 
-export default function AdminLogin() {
+const AdminLogin = () => {
   const dispatch = useDispatch();
   const [login, { isLoading, error }] = useLoginMutation();
 
@@ -120,4 +120,6 @@ export default function AdminLogin() {
       </Card>
     </div>
   );
-}
+};
+
+export default AdminLogin;

@@ -7,7 +7,7 @@ import {
   Users,
   Machines,
   Materials,
-  Fulfillment,
+  MachineMaterial,
 } from "./main";
 
 //Types
@@ -82,11 +82,11 @@ export const pages: IRoute[] = [
         element: <Materials />,
       },
       {
-        key: "fulfillment",
-        path: "/fulfillment",
-        name: "fulfillment",
+        key: "machinematerial",
+        path: "/machinematerial",
+        name: "MachineMaterial",
         menu: true,
-        element: <Fulfillment />,
+        element: <MachineMaterial />,
       },
 
       {

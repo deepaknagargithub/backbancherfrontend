@@ -29,7 +29,7 @@ const generateDummyRequests = (): RefillRequest[] => {
   });
 };
 
-export default function Dashboard() {
+const Dashboard = () => {
   const [requests, setRequests] = useState<RefillRequest[]>(
     generateDummyRequests()
   );
@@ -100,4 +100,5 @@ export default function Dashboard() {
       />
     </div>
   );
-}
+};
+export default Dashboard;

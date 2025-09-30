@@ -20,4 +20,4 @@ export const Machines = lazy(() => import("@/pages/machine"));
 export const Materials = lazy(() => import("@/pages/material"));
 
 //Fulfillment Pages
-export const Fulfillment = lazy(() => import("@/pages/fulfillment"));
+export const MachineMaterial = lazy(() => import("@/pages/machineMaterial/"));

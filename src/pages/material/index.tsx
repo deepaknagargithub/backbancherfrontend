@@ -9,7 +9,7 @@ import {
 } from "@/redux/slice/api/material/materialApi";
 import { useState } from "react";
 
-export default function MaterialMaster() {
+const MaterialMaster=()=> {
   const { data: materials, isLoading } = useGetMaterialsQuery();
   const [createMaterial] = useCreateMaterialMutation();
   const [updateMaterial] = useUpdateMaterialMutation();
@@ -73,3 +73,4 @@ export default function MaterialMaster() {
     </div>
   );
 }
+export default MaterialMaster
