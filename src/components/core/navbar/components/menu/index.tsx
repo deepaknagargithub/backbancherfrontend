@@ -6,7 +6,6 @@ import {
   Settings,
   Package,
   // ClipboardList,
-  Key,
   LogOut,
 } from "lucide-react";
 import toast from "react-hot-toast";
@@ -43,11 +42,11 @@ const menuData = [
 
 // Additional menu items
 const bottomMenu = [
-  {
-    title: "Change Password",
-    url: "/change-password",
-    icon: <Key className="w-5 h-5" />,
-  },
+  // {
+  //   title: "Change Password",
+  //   url: "/change-password",
+  //   icon: <Key className="w-5 h-5" />,
+  // },
   {
     title: "Logout",
     url: "/logout",
