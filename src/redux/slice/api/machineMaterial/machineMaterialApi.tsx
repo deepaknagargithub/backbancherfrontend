@@ -9,23 +9,23 @@ export const machineMaterialApi = createApi({
   endpoints: (builder) => ({
     // GET all machine-material mappings
     getMachineMaterials: builder.query<any, void>({
-      query: () => "/api/v1/machine_materials",
+      query: () => "api/v1/machine_materials",
       providesTags: ["MachineMaterial"],
     }),
 
     // GET single by ID
     getMachineMaterialById: builder.query<MachineMaterial, number>({
-      query: (id) => `/api/v1/machine_materials/${id}`,
+      query: (id) => `api/v1/machine_materials/${id}`,
       providesTags: (_res, _err, id) => [{ type: "MachineMaterial", id }],
     }),
 
     // POST create
     createMachineMaterial: builder.mutation<
       MachineMaterial,
-      Partial<MachineMaterial>
+      any
     >({
       query: (body) => ({
-        url: "/api/v1/machine_materials",
+        url: "api/v1/machine_materials",
         method: "POST",
         body,
       }),
@@ -35,10 +35,10 @@ export const machineMaterialApi = createApi({
     // PUT update
     updateMachineMaterial: builder.mutation<
       MachineMaterial,
-      { id: number; data: Partial<MachineMaterial> }
+      { id: number; data: any }
     >({
       query: ({ id, data }) => ({
-        url: `/api/v1/machine_materials/${id}`,
+        url: `api/v1/machine_materials/${id}`,
         method: "PUT",
         body: data,
       }),
@@ -51,7 +51,7 @@ export const machineMaterialApi = createApi({
     // DELETE
     deleteMachineMaterial: builder.mutation<{ success: boolean }, number>({
       query: (id) => ({
-        url: `/api/v1/machine_materials/${id}`,
+        url: `api/v1/machine_materials/${id}`,
         method: "DELETE",
       }),
       invalidatesTags: (_res, _err, id) => [

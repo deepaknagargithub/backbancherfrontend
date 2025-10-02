@@ -50,7 +50,7 @@ export default function UserTable({
 
   return (
     <GlobalTable<User>
-      data={data.data}
+      data={data}
       columns={columns}
       enableSearch
       enableSort

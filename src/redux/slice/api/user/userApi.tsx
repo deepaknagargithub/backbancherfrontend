@@ -8,7 +8,7 @@ export const userApi = createApi({
   tagTypes: [],
   endpoints: (builder) => ({
     // Get all users
-    getUsers: builder.query<User[], void>({
+    getUsers: builder.query<any, void>({
       query: () => "api/v1/users",
     }),
 
