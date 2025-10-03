@@ -45,7 +45,7 @@ export const machineApi = createApi({
     }),
 
     // PUT update
-    updateMachine: builder.mutation<Machine, { id: number; data: any }>({
+    updateMachine: builder.mutation<Machine, { id: any; data: any }>({
       query: ({ id, data }) => ({
         url: `api/v1/machines/${id}`,
         method: "PUT",
@@ -58,7 +58,7 @@ export const machineApi = createApi({
     }),
 
     // DELETE (soft delete)
-    deleteMachine: builder.mutation<{ success: boolean }, number>({
+    deleteMachine: builder.mutation<{ success: boolean }, any>({
       query: (id) => ({
         url: `api/v1/machines/${id}`,
         method: "DELETE",

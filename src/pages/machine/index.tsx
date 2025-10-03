@@ -12,62 +12,78 @@ import {
   useDeleteMachineMutation,
 } from "@/redux/slice/api/machine/machineApi";
 
+type MaterialCart = {
+  material: string;
+  max_carts: number;
+};
+
 type Machine = {
-  id?: number; // optional for create
-  name: string;
+  machine_id: string | number;
+  machine_name: string;
+  color: string;
+  materials?: MaterialCart[];
 };
 
 const MachineManagement = () => {
   // Fetch machines
-  const { data: machines = [], isLoading } = useGetMachinesQuery();
+  const { data: machinesData = [], isLoading } = useGetMachinesQuery();
 
-  // Mutations
+  // RTK Query mutations
   const [createMachine] = useCreateMachineMutation();
   const [updateMachine] = useUpdateMachineMutation();
   const [deleteMachine] = useDeleteMachineMutation();
 
   // Local state
   const [openForm, setOpenForm] = useState(false);
-  const [editingMachine, setEditingMachine] = useState<any>(null);
+  const [editingMachine, setEditingMachine] = useState<Machine | null>(null);
 
-  // CREATE
-  const handleCreate = async (machine: any) => {
+  // ---- Step 1: Save machine ----
+  const handleSaveMachine = async (machine: {
+    machine_name: string;
+    color: string;
+  }) => {
     try {
-      await createMachine({ machine_name: machine.machine_name }).unwrap();
-      setOpenForm(false);
+      const res: any = await createMachine(machine).unwrap();
+      // res.machine_id from backend
+
+      console.log(res);
+      return { id: res.data?.machine_id };
     } catch (err) {
-      console.error("Create failed:", err);
+      console.error("Failed to create machine", err);
+      return { id: null };
     }
   };
 
-  // UPDATE
-  const handleUpdate = async (machine: any) => {
-    console.log(editingMachine);
+  // ---- Step 2: Save materials ----
+  const handleSaveMaterials = async (
+    machineId: string | number,
+    materials: MaterialCart[]
+  ) => {
+    
     try {
       await updateMachine({
-        id: editingMachine?.machine_id,
-        data: { machine_name: machine.machine_name },
+        id: machineId,
+        data: { materials },
       }).unwrap();
-      setOpenForm(false);
+      setOpenForm(false); // close dialog after saving
     } catch (err) {
-      console.error("Update failed:", err);
+      console.error("Failed to save materials", err);
     }
   };
 
-  // EDIT
+  // Edit existing machine
   const handleEdit = (machine: Machine) => {
     setEditingMachine(machine);
     setOpenForm(true);
   };
 
-  // DELETE
-  const handleDelete = async (machine: any) => {
+  // Delete machine
+  const handleDelete = async (machine: Machine) => {
+    if (!machine.machine_id) return;
     try {
-      if (machine.machine_id) {
-        await deleteMachine(machine.machine_id).unwrap();
-      }
+      await deleteMachine(machine.machine_id).unwrap();
     } catch (err) {
-      console.error("Delete failed:", err);
+      console.error("Failed to delete machine", err);
     }
   };
 
@@ -75,6 +91,7 @@ const MachineManagement = () => {
 
   return (
     <div className="p-6">
+      {/* Header */}
       <div className="flex justify-end mb-4">
         <Button
           onClick={() => {
@@ -86,17 +103,20 @@ const MachineManagement = () => {
         </Button>
       </div>
 
+      {/* Machine Table */}
       <MachineTable
-        data={machines?.data ?? []}
+        data={machinesData?.data ?? []}
         onEdit={handleEdit}
         onDelete={handleDelete}
       />
 
+      {/* Machine Form Dialog */}
       <MachineFormDialog
         open={openForm}
         onClose={() => setOpenForm(false)}
-        onSave={editingMachine ? handleUpdate : handleCreate}
         initialData={editingMachine}
+        onSaveMachine={handleSaveMachine}
+        onSaveMaterials={handleSaveMaterials}
       />
     </div>
   );

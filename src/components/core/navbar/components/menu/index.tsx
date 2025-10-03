@@ -5,9 +5,8 @@ import {
   Users,
   Settings,
   Package,
-  // ClipboardList,
   LogOut,
-  ClipboardList,
+  // ClipboardList,
 } from "lucide-react";
 import toast from "react-hot-toast";
 import { useDispatch } from "react-redux";
@@ -34,11 +33,11 @@ const menuData = [
     url: "/materials",
     icon: <Package className="w-5 h-5" />,
   },
-  {
-    title: "Machine Material Management",
-    url: "/machinematerial",
-    icon: <ClipboardList className="w-5 h-5" />,
-  },
+  // {
+  //   title: "Machine Material Management",
+  //   url: "/machinematerial",
+  //   icon: <ClipboardList className="w-5 h-5" />,
+  // },
 ];
 
 // Additional menu items

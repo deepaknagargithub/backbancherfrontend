@@ -1,27 +1,26 @@
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useLoginMutation } from "@/redux/slice/api/auth/authApi"; // adjust path
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import logo from "@/assets/icons/Screenshot 2025-09-23 155414.png"; // replace with your actual logo path
+import { useLoginMutation } from "@/redux/slice/api/auth/authApi";
 import { useDispatch } from "react-redux";
 import { setIsAuthenticated } from "@/redux/slice/state/auth/authSlice";
 import toast from "react-hot-toast";
+import logo from "@/assets/icons/Screenshot 2025-09-23 155414.png";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
 
-// ✅ Zod schema for validation
+// ✅ Validation Schema
 const loginSchema = z.object({
   email: z.string().email("Invalid email address"),
   password: z.string().min(6, "Password must be at least 6 characters"),
 });
 
-// ✅ Infer Type from schema
 type LoginFormValues = z.infer<typeof loginSchema>;
 
 const AdminLogin = () => {
   const dispatch = useDispatch();
   const [login, { isLoading, error }] = useLoginMutation();
+  const [showPassword, setShowPassword] = useState(false);
 
   const {
     register,
@@ -32,21 +31,20 @@ const AdminLogin = () => {
     mode: "onChange",
   });
 
-  // ✅ Submit handler
   const onSubmit = async (data: LoginFormValues) => {
     try {
       const response = await login({
         email: data.email,
         password: data.password,
       }).unwrap();
-      console.log(response);
+
       if (response.user.role === "Admin") {
-        localStorage.setItem("role", response.user.role); // Store role
-        localStorage.setItem("access_token", response.token); // Store token
-        dispatch(setIsAuthenticated(true)); // Update auth state
-        toast.success(response.message); // Success message
+        localStorage.setItem("role", response.user.role);
+        localStorage.setItem("access_token", response.token);
+        dispatch(setIsAuthenticated(true));
+        toast.success(response.message);
       } else {
-        toast.error("Invalid User!"); // Invalid role
+        toast.error("Invalid User!");
         dispatch(setIsAuthenticated(false));
       }
     } catch (err) {
@@ -55,69 +53,84 @@ const AdminLogin = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center">
-      <Card className="w-full max-w-md shadow-lg">
-        <CardHeader className="flex flex-col items-center pt-6">
-          <img
-            src={logo}
-            alt="Logo"
-            className="w-20 h-20 mb-4 rounded-lg shadow"
-          />
-          <CardTitle className="text-2xl font-bold text-center">
-            Admin Login
-          </CardTitle>
-        </CardHeader>
+    <div className="min-h-screen flex flex-col items-center justify-center bg-white">
+      {/* Logo */}
+      <div className="flex items-center mb-6">
+        <img src={logo} alt="Logo" className="w-18 h-18 mr-2" />
+      </div>
 
-        <CardContent className="space-y-4 px-6 pb-6">
-          {error && (
-            <p className="text-sm text-red-500 text-center">
-              Invalid email or password
-            </p>
-          )}
+      {/* Login Card */}
+      <div className="bg-[#0A0F3C] w-full max-w-sm rounded-2xl p-8 shadow-lg">
+        <h2 className="text-white text-2xl font-semibold text-center mb-6">
+          Sign in
+        </h2>
 
-          {/* ✅ Form */}
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-3">
-            {/* Email */}
-            <div>
-              <Input
-                type="email"
-                placeholder="Email"
-                {...register("email")}
-                className="w-full"
-              />
-              {errors.email && (
-                <p className="text-xs text-red-500 mt-1">
-                  {errors.email.message}
-                </p>
-              )}
-            </div>
+        {error && (
+          <p className="text-sm text-red-500 text-center mb-3">
+            Invalid email or password
+          </p>
+        )}
 
-            {/* Password */}
-            <div>
-              <Input
-                type="password"
-                placeholder="Password"
-                {...register("password")}
-                className="w-full"
-              />
-              {errors.password && (
-                <p className="text-xs text-red-500 mt-1">
-                  {errors.password.message}
-                </p>
-              )}
-            </div>
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+          {/* Email */}
+          <div>
+            <input
+              type="email"
+              placeholder="you@company.com"
+              {...register("email")}
+              className="w-full px-4 py-2 rounded-md focus:ring-2 focus:ring-blue-500 outline-none bg-white"
+            />
+            {errors.email && (
+              <p className="text-xs text-red-400 mt-1">
+                {errors.email.message}
+              </p>
+            )}
+          </div>
 
-            {/* Login Button */}
-            <Button
-              type="submit"
-              disabled={isLoading}
-              className="w-full bg-blue-800 hover:bg-blue-700 mt-2"
+          {/* Password with show toggle */}
+          <div className="relative">
+            <input
+              type={showPassword ? "text" : "password"}
+              placeholder="Enter your password"
+              {...register("password")}
+              className="w-full px-4 py-2 rounded-md focus:ring-2 focus:ring-blue-500 outline-none bg-white"
+            />
+            <span
+              onClick={() => setShowPassword(!showPassword)}
+              className="absolute right-3 top-2 text-sm text-gray-500 cursor-pointer select-none"
             >
-              {isLoading ? "Logging in..." : "Login"}
-            </Button>
-          </form>
-        </CardContent>
-      </Card>
+              {showPassword ? "Hide" : "Show"}
+            </span>
+            {errors.password && (
+              <p className="text-xs text-red-400 mt-1">
+                {errors.password.message}
+              </p>
+            )}
+          </div>
+
+          {/* Remember me */}
+          <div className="flex items-center space-x-2">
+            <input
+              type="checkbox"
+              id="remember"
+              className="accent-orange-500"
+            />
+            <label htmlFor="remember" className="text-white text-sm">
+              Remember me
+            </label>
+          </div>
+
+          {/* Login button */}
+          <Button
+            type="submit"
+            disabled={isLoading}
+            variant={"secondary"}
+            className="w-full py-2 rounded-md text-white font-medium transition"
+          >
+            {isLoading ? "Logging in..." : "Sign in"}
+          </Button>
+        </form>
+      </div>
     </div>
   );
 };

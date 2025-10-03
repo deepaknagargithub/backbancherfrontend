@@ -12,8 +12,8 @@ type Machine = {
 
 interface MachineTableProps {
   data: Machine[];
-  onEdit: (machine: Machine) => void;
-  onDelete: (machine: Machine) => void;
+  onEdit: (machine: any) => void;
+  onDelete: (machine: any) => void;
 }
 
 export default function MachineTable({
