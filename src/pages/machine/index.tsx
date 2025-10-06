@@ -42,11 +42,11 @@ const MachineManagement = () => {
     machine_name: string;
     color: string;
   }) => {
+
+    console.log(machine)
     try {
       const res: any = await createMachine(machine).unwrap();
       // res.machine_id from backend
-
-      console.log(res);
       return { id: res.data?.machine_id };
     } catch (err) {
       console.error("Failed to create machine", err);
@@ -59,7 +59,6 @@ const MachineManagement = () => {
     machineId: string | number,
     materials: MaterialCart[]
   ) => {
-    
     try {
       await updateMachine({
         id: machineId,

@@ -33,7 +33,7 @@ export default function MaterialTable({
     },
     {
       id: "actions",
-      header: "",
+      header: "Actions",
       cell: ({ row }) => {
         const m = row.original;
         return (

@@ -62,7 +62,7 @@ const AdminLogin = () => {
       {/* Login Card */}
       <div className="bg-[#0A0F3C] w-full max-w-sm rounded-2xl p-8 shadow-lg">
         <h2 className="text-white text-2xl font-semibold text-center mb-6">
-          Sign in
+          Admin Sign In
         </h2>
 
         {error && (

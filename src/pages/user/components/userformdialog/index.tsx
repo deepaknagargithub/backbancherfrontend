@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import {
   Dialog,
   DialogContent,
@@ -35,16 +36,39 @@ export default function UserDialog({
   const isEdit = mode === "edit";
   const isChangePassword = mode === "changePassword";
 
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [email, setEmail] = useState("");
+  const [role, setRole] = useState("Material-Manager");
+  const [password, setPassword] = useState("");
+
+  // Update state when initialData changes (for edit mode)
+  useEffect(() => {
+    if (initialData && isEdit) {
+      setFirstName(initialData.firstName || "");
+      setLastName(initialData.lastName || "");
+      setEmail(initialData.email || "");
+      setRole(initialData.role || "Material-Manager");
+    }
+  }, [initialData, isEdit]);
+
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const formData = new FormData(e.currentTarget);
-    const data = Object.fromEntries(formData.entries());
+    const data: any = {
+      firstName,
+      lastName,
+      email,
+      role,
+    };
+    if (isCreate || isChangePassword) {
+      data.password = password;
+    }
     onSave(data);
   };
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent>
+      <DialogContent className="w-[50%]">
         <DialogHeader>
           <DialogTitle>
             {isCreate && "Add User"}
@@ -60,33 +84,39 @@ export default function UserDialog({
               <Input
                 name="firstName"
                 placeholder="First Name"
-                defaultValue={initialData?.firstName ?? ""}
+                value={firstName}
+                onChange={(e) => setFirstName(e.target.value)}
               />
               <Input
                 name="lastName"
                 placeholder="Last Name"
-                defaultValue={initialData?.lastName ?? ""}
+                value={lastName}
+                onChange={(e) => setLastName(e.target.value)}
               />
               <Input
                 name="email"
                 type="email"
                 placeholder="Email"
-                defaultValue={initialData?.email ?? ""}
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
               />
             </>
           )}
 
           {/* Create only → password */}
           {isCreate && (
-            <Input name="password" type="password" placeholder="Password" />
+            <Input
+              name="password"
+              type="password"
+              placeholder="Password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
           )}
 
           {/* Edit only → role */}
           {isEdit && (
-            <Select
-              name="role"
-              defaultValue={initialData?.role ?? "Material-Manager"}
-            >
+            <Select value={role} onValueChange={(val) => setRole(val)}>
               <SelectTrigger>
                 <SelectValue placeholder="Select Role" />
               </SelectTrigger>
@@ -101,7 +131,13 @@ export default function UserDialog({
 
           {/* Change password only */}
           {isChangePassword && (
-            <Input name="password" type="password" placeholder="New Password" />
+            <Input
+              name="password"
+              type="password"
+              placeholder="New Password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
           )}
 
           <div className="flex justify-end">

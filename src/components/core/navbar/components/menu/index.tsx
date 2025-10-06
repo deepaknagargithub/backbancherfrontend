@@ -24,15 +24,16 @@ const menuData = [
     icon: <Users className="w-5 h-5" />,
   },
   {
-    title: "Machine Management",
-    url: "/machines",
-    icon: <Settings className="w-5 h-5" />,
-  },
-  {
     title: "Material Management",
     url: "/materials",
     icon: <Package className="w-5 h-5" />,
   },
+  {
+    title: "Machine Management",
+    url: "/machines",
+    icon: <Settings className="w-5 h-5" />,
+  },
+
   // {
   //   title: "Machine Material Management",
   //   url: "/machinematerial",

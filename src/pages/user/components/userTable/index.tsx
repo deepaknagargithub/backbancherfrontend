@@ -24,7 +24,7 @@ export default function UserTable({
     { accessorKey: "role", header: "Role" },
     {
       id: "actions",
-      header: "",
+      header: "Actions",
       cell: ({ row }) => {
         const user = row.original;
         return (
