@@ -15,22 +15,22 @@ import { setIsAuthenticated } from "@/redux/slice/state/auth/authSlice";
 const menuData = [
   {
     title: "User Management",
-    url: "/users",
+    url: "users",
     icon: <Users className="w-5 h-5" />,
   },
   {
     title: "Material Management",
-    url: "/materials",
+    url: "materials",
     icon: <Package className="w-5 h-5" />,
   },
   {
     title: "Machine Management",
-    url: "/machines",
+    url: "machines",
     icon: <Settings className="w-5 h-5" />,
   },
   {
     title: "Dashboard",
-    url: "/dashboard",
+    url: "dashboard",
     icon: <LayoutDashboard className="w-5 h-5" />,
   },
 

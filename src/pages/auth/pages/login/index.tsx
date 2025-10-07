@@ -70,7 +70,7 @@ const AdminLogin = () => {
         }
 
         dispatch(setIsAuthenticated(true));
-        toast.success(response.message);
+        toast.success("Login success");
       } else {
         toast.error("Invalid User!");
         dispatch(setIsAuthenticated(false));
