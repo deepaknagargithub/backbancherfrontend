@@ -55,6 +55,7 @@ export default function UserTable({
       enableSearch
       enableSort
       enableColumnToggle
+      enablePagination
     />
   );
 }

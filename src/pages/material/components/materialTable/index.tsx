@@ -57,6 +57,7 @@ export default function MaterialTable({
       enableSearch
       enableSort
       enableColumnToggle
+      enablePagination
     />
   );
 }

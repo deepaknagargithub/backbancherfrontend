@@ -1,11 +1,14 @@
-import React from "react";
+//Routing
+import { Link } from "react-router";
+
+//UI Components
+import { Button } from "@/components/ui/button";
 import {
   Pagination,
   PaginationContent,
+  PaginationEllipsis,
   PaginationItem,
   PaginationLink,
-  PaginationNext,
-  PaginationPrevious,
 } from "@/components/ui/pagination";
 import {
   Select,
@@ -15,159 +18,100 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-interface DynamicPaginationProps {
-  currentPage: number;
-  totalCount: number;
-  limit: number;
-  onPageChange: (page: number) => void;
-  onLimitChange: (limit: number) => void;
-  pageSizeOptions?: number[];
-  showPageInfo?: boolean;
-  showLimitSelector?: boolean;
-  className?: string;
-}
+//Icons
+import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 
-const TablePagination: React.FC<DynamicPaginationProps> = ({
-  currentPage,
-  totalCount,
-  limit,
-  onPageChange,
-  onLimitChange,
-  pageSizeOptions = [5, 10, 20, 30, 50, 100],
-  showPageInfo = true,
-  showLimitSelector = true,
-  // className = "",
-}) => {
-  const totalPages = Math.ceil(totalCount / limit);
+//Types
+import { TablePaginationProps } from "../../types";
 
-  // Generate pagination range with ellipsis
-  const getPaginationRange = () => {
-    const delta = 2;
-    const range = [];
-    const rangeWithDots = [];
-
-    // Don't show pagination if there's only one page or no data
-    if (totalPages <= 1) return [1];
-
-    for (
-      let i = Math.max(2, currentPage - delta);
-      i <= Math.min(totalPages - 1, currentPage + delta);
-      i++
-    ) {
-      range.push(i);
-    }
-
-    if (currentPage - delta > 2) {
-      rangeWithDots.push(1, "...");
-    } else {
-      rangeWithDots.push(1);
-    }
-
-    rangeWithDots.push(...range);
-
-    if (currentPage + delta < totalPages - 1) {
-      rangeWithDots.push("...", totalPages);
-    } else if (totalPages > 1) {
-      rangeWithDots.push(totalPages);
-    }
-
-    return rangeWithDots;
-  };
-
-  const handlePageChange = (page: number) => {
-    if (page >= 1 && page <= totalPages && page !== currentPage) {
-      onPageChange(page);
-    }
-  };
-
-  const handleLimitChange = (newLimit: string) => {
-    const limitValue = parseInt(newLimit);
-    onLimitChange(limitValue);
-  };
-
-  // Calculate display range
-  const startItem = totalCount === 0 ? 0 : (currentPage - 1) * limit + 1;
-  const endItem = Math.min(currentPage * limit, totalCount);
-
-  // Don't render pagination if there's no data
-  if (totalCount === 0) return null;
-
+const TablePagination = <T,>({ table }: TablePaginationProps<T>) => {
   return (
-    <div
-      className={`flex items-center justify-between md:flex-col md:gap-5 px-2 w-full  `}
-    >
-      <div className="flex items-center md:w-full md:justify-between sm:flex-col sm:gap-4">
-        {/* Left side - Items per page selector */}
-        {showLimitSelector && (
-          <div className="flex items-center space-x-2 w-[180px]">
-            <p className="text-sm font-medium">Rows per page :</p>
-            <Select value={limit.toString()} onValueChange={handleLimitChange}>
-              <SelectTrigger className="">
-                <SelectValue placeholder={limit} />
+    <div className=" p-3 ">
+      <div className="flex items-center justify-between">
+        <div className="flex items-center w-[400px]">
+          <div className="text-[#040711] mr-5 lg:text-sm md:text-xs sm:text-xs text-xs">
+            {table.getState().pagination.pageIndex *
+              table.getState().pagination.pageSize +
+              1}
+            -
+            {Math.min(
+              (table.getState().pagination.pageIndex + 1) *
+                table.getState().pagination.pageSize,
+              table.getPrePaginationRowModel().rows.length
+            )}{" "}
+            of {table.getPrePaginationRowModel().rows.length} items
+          </div>
+
+          <div className="flex items-center gap-2">
+            <span className="lg:text-sm md:text-xs sm:text-xs text-xs text-[#4E4F54]">
+              Items per page:
+            </span>
+            <Select
+              value={table.getState().pagination.pageSize.toString()}
+              onValueChange={(value) => table.setPageSize(Number(value))}
+            >
+              <SelectTrigger className=" w-[70px] lg:text-sm md:text-xs sm:text-xs text-xs">
+                <SelectValue placeholder="Theme" />
               </SelectTrigger>
-              <SelectContent side="top">
-                {pageSizeOptions.map((pageSize) => (
-                  <SelectItem key={pageSize} value={pageSize.toString()}>
+              <SelectContent>
+                {[5, 10, 20, 50].map((pageSize) => (
+                  <SelectItem
+                    className="cursor-pointer"
+                    key={pageSize}
+                    value={pageSize.toString()}
+                  >
                     {pageSize}
                   </SelectItem>
                 ))}
               </SelectContent>
             </Select>
           </div>
-        )}
-
-        {/* Center - Page info */}
-        {showPageInfo && (
-          <div className="text-sm text-muted-foreground w-[190px]">
-            Showing {startItem} to {endItem} of {totalCount} results
-          </div>
-        )}
-      </div>
-
-      {/* Right side - Pagination controls */}
-      {totalPages > 1 && (
-        <Pagination className="justify-end md:justify-center">
+        </div>
+        <Pagination className="!justify-end">
           <PaginationContent>
             <PaginationItem>
-              <PaginationPrevious
-                onClick={() => handlePageChange(currentPage - 1)}
-                className={
-                  currentPage <= 1
-                    ? "pointer-events-none opacity-50"
-                    : "cursor-pointer hover:bg-accent"
-                }
-              />
+              <Button
+                className="w-[25px]"
+                variant="outline"
+                onClick={() => table.previousPage()}
+                disabled={!table.getCanPreviousPage()}
+              >
+                <Link to="#">
+                  <ChevronLeftIcon className="" />
+                </Link>
+              </Button>
             </PaginationItem>
-
-            {getPaginationRange().map((page, index) => (
+            {Array.from({ length: table.getPageCount() }, (_, index) => (
               <PaginationItem key={index}>
-                {page === "..." ? (
-                  <span className="px-3 py-2 text-muted-foreground">...</span>
-                ) : (
-                  <PaginationLink
-                    onClick={() => handlePageChange(page as number)}
-                    isActive={currentPage === page}
-                    className="cursor-pointer hover:bg-accent"
-                  >
-                    {page}
-                  </PaginationLink>
-                )}
+                <PaginationLink
+                  href="#"
+                  isActive={table.getState().pagination.pageIndex === index}
+                  onClick={() => table.setPageIndex(index)}
+                >
+                  {index + 1}
+                </PaginationLink>
               </PaginationItem>
             ))}
-
+            {table.getPageCount() > 3 && (
+              <PaginationItem>
+                <PaginationEllipsis className="" />
+              </PaginationItem>
+            )}
             <PaginationItem>
-              <PaginationNext
-                onClick={() => handlePageChange(currentPage + 1)}
-                className={
-                  currentPage >= totalPages
-                    ? "pointer-events-none opacity-50"
-                    : "cursor-pointer hover:bg-accent"
-                }
-              />
+              <Button
+                className="w-[25px]"
+                variant="outline"
+                onClick={() => table.nextPage()}
+                disabled={!table.getCanNextPage()}
+              >
+                <Link to="#">
+                  <ChevronRightIcon />
+                </Link>
+              </Button>
             </PaginationItem>
           </PaginationContent>
         </Pagination>
-      )}
+      </div>
     </div>
   );
 };

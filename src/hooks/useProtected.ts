@@ -26,7 +26,7 @@ export const useProtected = () => {
 
       try {
         const res = await fetch(
-          `${import.meta.env.VITE_API_BASE_URL}/parts/protected`,
+          `${import.meta.env.VITE_API_BASE_URL}/protected`,
           {
             method: "GET",
             credentials: "include",

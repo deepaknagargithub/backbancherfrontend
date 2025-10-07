@@ -1,4 +1,4 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import icon from "@/assets/icons/Screenshot 2025-09-23 155414.png";
 import {
   LayoutDashboard,
@@ -14,11 +14,6 @@ import { setIsAuthenticated } from "@/redux/slice/state/auth/authSlice";
 
 const menuData = [
   {
-    title: "Dashboard",
-    url: "/dashboard",
-    icon: <LayoutDashboard className="w-5 h-5" />,
-  },
-  {
     title: "User Management",
     url: "/users",
     icon: <Users className="w-5 h-5" />,
@@ -32,6 +27,11 @@ const menuData = [
     title: "Machine Management",
     url: "/machines",
     icon: <Settings className="w-5 h-5" />,
+  },
+  {
+    title: "Dashboard",
+    url: "/dashboard",
+    icon: <LayoutDashboard className="w-5 h-5" />,
   },
 
   // {
@@ -50,20 +50,21 @@ const bottomMenu = [
   // },
   {
     title: "Logout",
-    url: "/logout",
+    url: "/",
     icon: <LogOut className="w-5 h-5" />,
   },
 ];
 
 const Menu = () => {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const handleLogout = async () => {
     try {
       localStorage.removeItem("access_token"); // Clear storage
-      localStorage.removeItem("role")
+      localStorage.removeItem("role");
       dispatch(setIsAuthenticated(false)); // Update auth state
-
       toast.success("Logout success"); // Show success toast
+      navigate("/");
     } catch (err) {
       toast.error("Logout failed"); // Show error toast
     }

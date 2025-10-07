@@ -26,6 +26,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 
 // Types
 import { GlobalTableProps } from "./types";
+import TablePagination from "./component/tablePagination";
 
 // Meta for disabling dash fallback
 interface CustomColumnMeta {
@@ -182,7 +183,7 @@ const GlobalTable = <T,>({
                         ? header.column.getToggleSortingHandler()
                         : undefined
                     }
-                    className={`whitespace-nowrap border-b px-4 py-3 text-left ${
+                    className={`whitespace-nowrap border-b px-4 py-3 text-left text-white ${
                       enableSort ? "cursor-pointer" : ""
                     }`}
                   >
@@ -272,6 +273,8 @@ const GlobalTable = <T,>({
 
         {data.length === 0 && !loading && !error && <TableEmpty />}
       </div>
+
+      {enablePagination && data.length > 0 && <TablePagination table={table} />}
     </div>
   );
 };

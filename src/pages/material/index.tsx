@@ -8,8 +8,9 @@ import {
   useDeleteMaterialMutation,
 } from "@/redux/slice/api/material/materialApi";
 import { useState } from "react";
+import toast from "react-hot-toast";
 
-const MaterialMaster=()=> {
+const MaterialMaster = () => {
   const { data: materials, isLoading } = useGetMaterialsQuery();
   const [createMaterial] = useCreateMaterialMutation();
   const [updateMaterial] = useUpdateMaterialMutation();
@@ -39,13 +40,23 @@ const MaterialMaster=()=> {
   };
 
   const handleDelete = async (material: any) => {
-    await deleteMaterial(material.material_id);
+    const confirmed = window.confirm("Are you sure you want to delete this?");
+    if (confirmed) {
+      try {
+        await deleteMaterial(material.material_id);
+      } catch (error) {
+        toast.error("Failed to delete");
+      }
+      toast.success("Deleted successfully!");
+    } else {
+      toast("Cancelled");
+    }
   };
 
   if (isLoading) return <p className="p-6">Loading materials...</p>;
 
   return (
-    <div className="p-6">
+    <div className=" h-[95%] p-6">
       <div className="flex justify-end mb-4">
         <Button
           onClick={() => {
@@ -72,5 +83,5 @@ const MaterialMaster=()=> {
       />
     </div>
   );
-}
-export default MaterialMaster
+};
+export default MaterialMaster;

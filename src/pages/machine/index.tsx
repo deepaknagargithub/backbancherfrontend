@@ -11,6 +11,7 @@ import {
   useUpdateMachineMutation,
   useDeleteMachineMutation,
 } from "@/redux/slice/api/machine/machineApi";
+import toast from "react-hot-toast";
 
 type MaterialCart = {
   material: string;
@@ -27,7 +28,6 @@ type Machine = {
 const MachineManagement = () => {
   // Fetch machines
   const { data: machinesData = [], isLoading } = useGetMachinesQuery();
-
 
   // RTK Query mutations
   const [createMachine] = useCreateMachineMutation();
@@ -78,17 +78,25 @@ const MachineManagement = () => {
   // Delete machine
   const handleDelete = async (machine: Machine) => {
     if (!machine.machine_id) return;
-    try {
-      await deleteMachine(machine.machine_id).unwrap();
-    } catch (err) {
-      console.error("Failed to delete machine", err);
+    const confirmed = window.confirm("Are you sure you want to delete this?");
+    if (confirmed) {
+      try {
+        await deleteMachine(machine.machine_id).unwrap();
+      } catch (err) {
+        console.error("Failed to delete machine", err);
+        toast.error("Failed to delete machine")
+      }
+      // perform delete logic here
+      toast.success("Deleted successfully!");
+    } else {
+      toast("Cancelled");
     }
   };
 
   if (isLoading) return <p>Loading machines...</p>;
 
   return (
-    <div className="p-6">
+    <div className=" h-[95%] p-6">
       {/* Header */}
       <div className="flex justify-end mb-4">
         <Button

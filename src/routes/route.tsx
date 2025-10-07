@@ -57,14 +57,14 @@ export const pages: IRoute[] = [
         key: "dashboard",
         path: "/dashboard",
         name: "dashboard",
-        menu: true,
+        menu: false,
         element: <Dashboard />,
       },
       {
         key: "user",
         path: "/users",
         name: "user",
-        menu: true,
+        menu: false,
         element: <Users />,
       },
       {

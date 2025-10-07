@@ -29,7 +29,7 @@ export const PublicRoutes = ({ children }: PublicRoutesProps) => {
   const access_token = localStorage.getItem("access_token");
 
   useEffect(() => {
-    if (access_token) {
+    if (access_token && role === "Admin") {
       dispatch(setIsAuthenticated(true)); // Set auth true
     } else {
       dispatch(setIsAuthenticated(false)); // Set auth false
@@ -40,7 +40,7 @@ export const PublicRoutes = ({ children }: PublicRoutesProps) => {
   // if (isLoading) return <PageLoader size={0} color={""} />; // Show loader
 
   if (isAuthenticated && role === "Admin") {
-    return <Navigate to={"/dashboard"} />; // Redirect admin
+    return <Navigate to={"/users"} replace />; // Redirect admin
   }
 
   return <>{children}</>; // Render public content
