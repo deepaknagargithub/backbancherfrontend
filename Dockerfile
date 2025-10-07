@@ -20,7 +20,7 @@ COPY --from=build /app/dist /usr/share/nginx/html/
 COPY default.conf /etc/nginx/conf.d/default.conf
 
 # Expose the app port
-EXPOSE 8054
+EXPOSE 8002
 
 # Start NGINX in foreground
 CMD ["nginx", "-g", "daemon off;"]
