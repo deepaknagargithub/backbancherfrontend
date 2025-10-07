@@ -40,6 +40,7 @@ const MachineFormDialog = ({
   open,
   onClose,
   onSaveMachine,
+  onEditMachine,
   initialData,
 }: any) => {
   const [machineName, setMachineName] = useState("");
@@ -48,13 +49,18 @@ const MachineFormDialog = ({
 
   const { data: materialsData } = useGetMaterialsQuery();
 
-  console.log(initialData);
+  console.log(machineName, machineColor, materials);
 
   useEffect(() => {
     if (initialData) {
       setMachineName(initialData.machine_name);
       setMachineColor(initialData.color || COLORS[0]);
-      setMaterials(initialData.materials || []);
+      setMaterials(
+        initialData.materials?.map((m: any) => ({
+          material_id: String(m.material_id),
+          max_cart: m.max_cart || "",
+        })) || []
+      );
     } else {
       setMachineName("");
       setMachineColor(COLORS[0]);
@@ -65,12 +71,14 @@ const MachineFormDialog = ({
   const handleAddMaterialRow = () => {
     setMaterials((prev) => [...prev, { material_id: "", max_cart: "" }]);
   };
-
-  const handleMaterialChange = (index: number, field: string, value: any) => {
-    const updated = [...materials];
-    // @ts-ignore
-    updated[index][field] = value;
-    setMaterials(updated);
+  const handleMaterialChange = (
+    index: number,
+    field: keyof MaterialCart,
+    value: any
+  ) => {
+    setMaterials((prev) =>
+      prev.map((item, i) => (i === index ? { ...item, [field]: value } : item))
+    );
   };
 
   const handleRemoveMaterial = (index: number) => {
@@ -90,6 +98,19 @@ const MachineFormDialog = ({
         machine_name: machineName,
         color: machineColor,
         machine_materials: filtered,
+      });
+      onClose();
+    } catch (error) {
+      console.error("Failed to save machine:", error);
+    }
+  };
+
+  const handleEditMachine = async () => {
+    try {
+      await onEditMachine({
+        machine_name: machineName,
+        color: machineColor,
+        machine_materials: materials,
       });
       onClose();
     } catch (error) {
@@ -213,7 +234,11 @@ const MachineFormDialog = ({
 
           {/* Save */}
           <div className="flex justify-end">
-            <Button onClick={handleSaveMachine}>Save Machine</Button>
+            {initialData ? (
+              <Button onClick={handleEditMachine}>Update</Button>
+            ) : (
+              <Button onClick={handleSaveMachine}>Save</Button>
+            )}
           </div>
         </div>
       </DialogContent>

@@ -27,7 +27,7 @@ type Machine = {
 
 const MachineManagement = () => {
   // Fetch machines
-  const { data: machinesData = [], isLoading } = useGetMachinesQuery();
+  const { data: machinesData = [], isLoading, refetch } = useGetMachinesQuery();
 
   // RTK Query mutations
   const [createMachine] = useCreateMachineMutation();
@@ -46,26 +46,28 @@ const MachineManagement = () => {
     try {
       const res: any = await createMachine(machine).unwrap();
       // res.machine_id from backend
+      toast.success("Created successfully!");
       return { id: res.data?.machine_id };
     } catch (err) {
       console.error("Failed to create machine", err);
+      toast.error("Failed to Create Machine");
       return { id: null };
     }
   };
 
   // ---- Step 2: Save materials ----
-  const handleSaveMaterials = async (
-    machineId: string | number,
-    materials: MaterialCart[]
-  ) => {
+  const handleEditMachine = async (machine: any) => {
+    console.log(machine);
     try {
       await updateMachine({
-        id: machineId,
-        data: { materials },
+        id: editingMachine?.machine_id,
+        data: machine,
       }).unwrap();
       setOpenForm(false); // close dialog after saving
+      toast.success("Updated Successfully!");
+      refetch();
     } catch (err) {
-      console.error("Failed to save materials", err);
+      console.error("Failed to update machine", err);
     }
   };
 
@@ -84,7 +86,7 @@ const MachineManagement = () => {
         await deleteMachine(machine.machine_id).unwrap();
       } catch (err) {
         console.error("Failed to delete machine", err);
-        toast.error("Failed to delete machine")
+        toast.error("Failed to delete machine");
       }
       // perform delete logic here
       toast.success("Deleted successfully!");
@@ -122,7 +124,7 @@ const MachineManagement = () => {
         onClose={() => setOpenForm(false)}
         initialData={editingMachine}
         onSaveMachine={handleSaveMachine}
-        onSaveMaterials={handleSaveMaterials}
+        onEditMachine={handleEditMachine}
       />
     </div>
   );

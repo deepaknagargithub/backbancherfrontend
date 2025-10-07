@@ -51,10 +51,6 @@ export const machineApi = createApi({
         method: "PUT",
         body: data,
       }),
-      invalidatesTags: (_res, _err, { id }) => [
-        { type: "Machine", id },
-        "Machine",
-      ],
     }),
 
     // DELETE (soft delete)

@@ -21,17 +21,26 @@ const MaterialMaster = () => {
 
   // 🔹 Separate handlers
   const handleCreate = async (material: any) => {
-    console.log(material);
-    await createMaterial(material);
-    setOpenForm(false);
+    try {
+      await createMaterial(material);
+      setOpenForm(false);
+      toast.success("Created successfully");
+    } catch (error) {
+      toast.error("Failed to create");
+    }
   };
 
   const handleUpdate = async (material: any) => {
-    await updateMaterial({
-      material_id: editingMaterial.material_id,
-      material,
-    });
-    setOpenForm(false);
+    try {
+      await updateMaterial({
+        material_id: editingMaterial.material_id,
+        material,
+      });
+      setOpenForm(false);
+      toast.success("Successfully updated");
+    } catch (error) {
+      toast.error("Failed to update");
+    }
   };
 
   const handleEdit = (material: any) => {
