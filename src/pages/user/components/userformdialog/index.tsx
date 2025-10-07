@@ -43,10 +43,11 @@ export default function UserDialog({
   const [password, setPassword] = useState("");
 
   // Update state when initialData changes (for edit mode)
+  console.log(initialData)
   useEffect(() => {
     if (initialData && isEdit) {
-      setFirstName(initialData.firstName || "");
-      setLastName(initialData.lastName || "");
+      setFirstName(initialData.first_name || "");
+      setLastName(initialData.last_name || "");
       setEmail(initialData.email || "");
       setRole(initialData.role || "Material-Manager");
     }

@@ -36,23 +36,25 @@ const COLORS = [
   "#000000",
 ];
 
-export default function MachineFormDialog({
+const MachineFormDialog = ({
   open,
   onClose,
   onSaveMachine,
   initialData,
-}: any) {
+}: any) => {
   const [machineName, setMachineName] = useState("");
   const [machineColor, setMachineColor] = useState<string>(COLORS[0]);
   const [materials, setMaterials] = useState<MaterialCart[]>([]);
 
   const { data: materialsData } = useGetMaterialsQuery();
 
+  console.log(initialData);
+
   useEffect(() => {
     if (initialData) {
       setMachineName(initialData.machine_name);
       setMachineColor(initialData.color || COLORS[0]);
-      setMaterials(initialData.machine_materials || []);
+      setMaterials(initialData.materials || []);
     } else {
       setMachineName("");
       setMachineColor(COLORS[0]);
@@ -217,4 +219,6 @@ export default function MachineFormDialog({
       </DialogContent>
     </Dialog>
   );
-}
+};
+
+export default MachineFormDialog;

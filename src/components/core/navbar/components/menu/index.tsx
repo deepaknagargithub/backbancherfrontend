@@ -59,7 +59,8 @@ const Menu = () => {
   const dispatch = useDispatch();
   const handleLogout = async () => {
     try {
-      localStorage.clear(); // Clear storage
+      localStorage.removeItem("access_token"); // Clear storage
+      localStorage.removeItem("role")
       dispatch(setIsAuthenticated(false)); // Update auth state
 
       toast.success("Logout success"); // Show success toast

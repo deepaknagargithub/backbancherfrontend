@@ -6,7 +6,7 @@ import { useDispatch } from "react-redux";
 import { setIsAuthenticated } from "@/redux/slice/state/auth/authSlice";
 import toast from "react-hot-toast";
 import logo from "@/assets/icons/Screenshot 2025-09-23 155414.png";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 
 // ✅ Validation Schema
@@ -21,15 +21,29 @@ const AdminLogin = () => {
   const dispatch = useDispatch();
   const [login, { isLoading, error }] = useLoginMutation();
   const [showPassword, setShowPassword] = useState(false);
+  const [rememberMe, setRememberMe] = useState(false);
 
+  // ✅ Initialize form with possible remembered data
   const {
     register,
     handleSubmit,
+    setValue,
     formState: { errors },
   } = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
     mode: "onChange",
   });
+
+  // ✅ On mount: check localStorage for saved credentials
+  useEffect(() => {
+    const remembered = localStorage.getItem("rememberedUser");
+    if (remembered) {
+      const { email, password } = JSON.parse(remembered);
+      setValue("email", email);
+      setValue("password", password);
+      setRememberMe(true);
+    }
+  }, [setValue]);
 
   const onSubmit = async (data: LoginFormValues) => {
     try {
@@ -41,6 +55,20 @@ const AdminLogin = () => {
       if (response.user.role === "Admin") {
         localStorage.setItem("role", response.user.role);
         localStorage.setItem("access_token", response.token);
+
+        // ✅ Handle Remember Me
+        if (rememberMe) {
+          localStorage.setItem(
+            "rememberedUser",
+            JSON.stringify({
+              email: data.email,
+              password: data.password,
+            })
+          );
+        } else {
+          localStorage.removeItem("rememberedUser");
+        }
+
         dispatch(setIsAuthenticated(true));
         toast.success(response.message);
       } else {
@@ -49,6 +77,7 @@ const AdminLogin = () => {
       }
     } catch (err) {
       console.error("❌ Login failed:", err);
+      toast.error("Login failed. Please try again.");
     }
   };
 
@@ -114,6 +143,8 @@ const AdminLogin = () => {
               type="checkbox"
               id="remember"
               className="accent-orange-500"
+              checked={rememberMe}
+              onChange={(e) => setRememberMe(e.target.checked)}
             />
             <label htmlFor="remember" className="text-white text-sm">
               Remember me

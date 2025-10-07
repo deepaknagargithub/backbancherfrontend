@@ -28,6 +28,9 @@ const MachineManagement = () => {
   // Fetch machines
   const { data: machinesData = [], isLoading } = useGetMachinesQuery();
 
+
+  console.log(machinesData)
+
   // RTK Query mutations
   const [createMachine] = useCreateMachineMutation();
   const [updateMachine] = useUpdateMachineMutation();
@@ -42,8 +45,6 @@ const MachineManagement = () => {
     machine_name: string;
     color: string;
   }) => {
-
-    console.log(machine)
     try {
       const res: any = await createMachine(machine).unwrap();
       // res.machine_id from backend

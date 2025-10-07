@@ -47,6 +47,8 @@ export default function MaterialFormDialog({
       time_per_cart: Number(timePerCart),
     };
     onSave(material);
+    setName("");
+    setTimePerCart(0);
     onClose();
   };
 
