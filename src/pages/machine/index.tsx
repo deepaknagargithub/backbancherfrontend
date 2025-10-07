@@ -29,8 +29,6 @@ const MachineManagement = () => {
   const { data: machinesData = [], isLoading } = useGetMachinesQuery();
 
 
-  console.log(machinesData)
-
   // RTK Query mutations
   const [createMachine] = useCreateMachineMutation();
   const [updateMachine] = useUpdateMachineMutation();
