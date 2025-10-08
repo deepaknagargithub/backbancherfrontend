@@ -75,6 +75,11 @@ export default function UserDialog({
 
     try {
       await onSave(data);
+      setFirstName("");
+      setLastName("");
+      setEmail("");
+      setRole("");
+      setPassword("");
       onClose();
     } catch (err) {
       console.error("Failed to save user:", err);
