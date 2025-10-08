@@ -21,7 +21,7 @@ interface UserDialogProps {
   open: boolean;
   mode: Mode;
   onClose: () => void;
-  onSave: (data: any) => void;
+  onSave: (data: any) => Promise<void> | void; // can return a promise
   initialData?: any; // For edit mode
 }
 
@@ -41,30 +41,46 @@ export default function UserDialog({
   const [email, setEmail] = useState("");
   const [role, setRole] = useState("Material-Manager");
   const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  // Update state when initialData changes (for edit mode)
-  console.log(initialData)
   useEffect(() => {
     if (initialData && isEdit) {
       setFirstName(initialData.first_name || "");
       setLastName(initialData.last_name || "");
       setEmail(initialData.email || "");
       setRole(initialData.role || "Material-Manager");
+    } else if (isCreate) {
+      setFirstName("");
+      setLastName("");
+      setEmail("");
+      setRole("Material-Manager");
+      setPassword("");
     }
-  }, [initialData, isEdit]);
+  }, [initialData, isEdit, isCreate]);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setLoading(true);
+
     const data: any = {
       firstName,
       lastName,
       email,
       role,
     };
+
     if (isCreate || isChangePassword) {
       data.password = password;
     }
-    onSave(data);
+
+    try {
+      await onSave(data);
+      onClose();
+    } catch (err) {
+      console.error("Failed to save user:", err);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -79,7 +95,6 @@ export default function UserDialog({
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          {/* Common fields for create & edit */}
           {(isCreate || isEdit) && (
             <>
               <Input
@@ -87,12 +102,14 @@ export default function UserDialog({
                 placeholder="First Name"
                 value={firstName}
                 onChange={(e) => setFirstName(e.target.value)}
+                disabled={loading}
               />
               <Input
                 name="lastName"
                 placeholder="Last Name"
                 value={lastName}
                 onChange={(e) => setLastName(e.target.value)}
+                disabled={loading}
               />
               <Input
                 name="email"
@@ -100,11 +117,11 @@ export default function UserDialog({
                 placeholder="Email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
+                disabled={loading}
               />
             </>
           )}
 
-          {/* Create only → password */}
           {isCreate && (
             <Input
               name="password"
@@ -112,12 +129,16 @@ export default function UserDialog({
               placeholder="Password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              disabled={loading}
             />
           )}
 
-          {/* Edit only → role */}
           {isEdit && (
-            <Select value={role} onValueChange={(val) => setRole(val)}>
+            <Select
+              value={role}
+              onValueChange={(val) => setRole(val)}
+              disabled={loading}
+            >
               <SelectTrigger>
                 <SelectValue placeholder="Select Role" />
               </SelectTrigger>
@@ -130,7 +151,6 @@ export default function UserDialog({
             </Select>
           )}
 
-          {/* Change password only */}
           {isChangePassword && (
             <Input
               name="password"
@@ -138,11 +158,15 @@ export default function UserDialog({
               placeholder="New Password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              disabled={loading}
             />
           )}
 
           <div className="flex justify-end">
-            <Button type="submit">
+            <Button type="submit" disabled={loading}>
+              {loading && (
+                <span className="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent"></span>
+              )}
               {isCreate && "Create"}
               {isEdit && "Update"}
               {isChangePassword && "Save Password"}

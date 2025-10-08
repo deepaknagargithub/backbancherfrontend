@@ -15,7 +15,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
-import { Trash2, Plus } from "lucide-react";
+import { Trash2, Plus, Loader2 } from "lucide-react";
 import { useGetMaterialsQuery } from "@/redux/slice/api/material/materialApi";
 
 type MaterialCart = {
@@ -46,10 +46,9 @@ const MachineFormDialog = ({
   const [machineName, setMachineName] = useState("");
   const [machineColor, setMachineColor] = useState<string>(COLORS[0]);
   const [materials, setMaterials] = useState<MaterialCart[]>([]);
+  const [loading, setLoading] = useState(false); // 👈 loader state
 
   const { data: materialsData } = useGetMaterialsQuery();
-
-  console.log(machineName, machineColor, materials);
 
   useEffect(() => {
     if (initialData) {
@@ -71,6 +70,7 @@ const MachineFormDialog = ({
   const handleAddMaterialRow = () => {
     setMaterials((prev) => [...prev, { material_id: "", max_cart: "" }]);
   };
+
   const handleMaterialChange = (
     index: number,
     field: keyof MaterialCart,
@@ -89,23 +89,29 @@ const MachineFormDialog = ({
     if (!machineName) return alert("Enter machine name");
 
     const filtered = materials.filter((m) => m.material_id && m.max_cart);
-
     if (filtered.length === 0)
       return alert("Please add at least one valid material");
 
+    setLoading(true);
     try {
       await onSaveMachine({
         machine_name: machineName,
         color: machineColor,
         machine_materials: filtered,
       });
+      setMachineName("");
+      setMachineColor(COLORS[0]);
+      setMaterials([]);
       onClose();
     } catch (error) {
       console.error("Failed to save machine:", error);
+    } finally {
+      setLoading(false);
     }
   };
 
   const handleEditMachine = async () => {
+    setLoading(true);
     try {
       await onEditMachine({
         machine_name: machineName,
@@ -114,7 +120,9 @@ const MachineFormDialog = ({
       });
       onClose();
     } catch (error) {
-      console.error("Failed to save machine:", error);
+      console.error("Failed to edit machine:", error);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -135,6 +143,7 @@ const MachineFormDialog = ({
               placeholder="Enter machine name"
               value={machineName}
               onChange={(e) => setMachineName(e.target.value)}
+              disabled={loading}
             />
           </div>
 
@@ -145,7 +154,7 @@ const MachineFormDialog = ({
               {COLORS.map((color) => (
                 <div
                   key={color}
-                  onClick={() => setMachineColor(color)}
+                  onClick={() => !loading && setMachineColor(color)}
                   style={{
                     backgroundColor: color,
                     width: 30,
@@ -155,7 +164,8 @@ const MachineFormDialog = ({
                       machineColor === color
                         ? "3px solid black"
                         : "1px solid #ccc",
-                    cursor: "pointer",
+                    cursor: loading ? "not-allowed" : "pointer",
+                    opacity: loading ? 0.6 : 1,
                   }}
                 />
               ))}
@@ -176,6 +186,7 @@ const MachineFormDialog = ({
                 >
                   {/* Material Select */}
                   <Select
+                    disabled={loading}
                     value={mat.material_id ? String(mat.material_id) : ""}
                     onValueChange={(val) => {
                       const selectedMaterial = materialsData?.data?.find(
@@ -212,6 +223,7 @@ const MachineFormDialog = ({
                     onChange={(e) =>
                       handleMaterialChange(index, "max_cart", e.target.value)
                     }
+                    disabled={loading}
                   />
 
                   {/* Remove Button */}
@@ -219,6 +231,7 @@ const MachineFormDialog = ({
                     size="icon"
                     variant="ghost"
                     onClick={() => handleRemoveMaterial(index)}
+                    disabled={loading}
                   >
                     <Trash2 className="h-4 w-4 text-red-500" />
                   </Button>
@@ -227,17 +240,27 @@ const MachineFormDialog = ({
             )}
 
             {/* Add Button */}
-            <Button variant="outline" onClick={handleAddMaterialRow}>
+            <Button
+              variant="outline"
+              onClick={handleAddMaterialRow}
+              disabled={loading}
+            >
               <Plus className="h-4 w-4 mr-2" /> Add Material
             </Button>
           </div>
 
-          {/* Save */}
+          {/* Save / Update */}
           <div className="flex justify-end">
             {initialData ? (
-              <Button onClick={handleEditMachine}>Update</Button>
+              <Button onClick={handleEditMachine} disabled={loading}>
+                {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                Update
+              </Button>
             ) : (
-              <Button onClick={handleSaveMachine}>Save</Button>
+              <Button onClick={handleSaveMachine} disabled={loading}>
+                {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                Save
+              </Button>
             )}
           </div>
         </div>

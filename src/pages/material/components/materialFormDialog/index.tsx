@@ -8,16 +8,17 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Loader2 } from "lucide-react"; // 👈 icon for loader
 
 type Material = {
-  time_per_cart: number;
+  time_per_cart: string;
   name: string;
 };
 
 interface MaterialFormDialogProps {
   open: boolean;
   onClose: () => void;
-  onSave: (material: Material) => void;
+  onSave: (material: Material) => Promise<void> | void; // 👈 support async save
   initialData?: Material | null;
 }
 
@@ -28,7 +29,8 @@ export default function MaterialFormDialog({
   initialData,
 }: MaterialFormDialogProps) {
   const [name, setName] = useState("");
-  const [timePerCart, setTimePerCart] = useState(0);
+  const [timePerCart, setTimePerCart] = useState<string>("0");
+  const [loading, setLoading] = useState(false); // 👈 loader state
 
   useEffect(() => {
     if (initialData) {
@@ -36,20 +38,27 @@ export default function MaterialFormDialog({
       setTimePerCart(initialData.time_per_cart);
     } else {
       setName("");
-      setTimePerCart(0);
+      setTimePerCart("0");
     }
   }, [initialData]);
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     if (!name) return alert("Please enter material name");
-    const material = {
-      name,
-      time_per_cart: Number(timePerCart),
-    };
-    onSave(material);
-    setName("");
-    setTimePerCart(0);
-    onClose();
+    setLoading(true);
+    try {
+      const material = {
+        name,
+        time_per_cart: timePerCart,
+      };
+      await onSave(material); // 👈 wait for save (async)
+      setName("");
+      setTimePerCart("0");
+      onClose();
+    } catch (error) {
+      console.error("Error saving material:", error);
+    } finally {
+      setLoading(false); // 👈 stop loader
+    }
   };
 
   return (
@@ -69,6 +78,7 @@ export default function MaterialFormDialog({
               placeholder="Enter material name"
               value={name}
               onChange={(e) => setName(e.target.value)}
+              disabled={loading} // 👈 disable while loading
             />
           </div>
 
@@ -79,16 +89,15 @@ export default function MaterialFormDialog({
               type="number"
               placeholder="Enter time per cart"
               value={timePerCart}
-              onChange={(e) => setTimePerCart(Number(e.target.value))}
+              onChange={(e) => setTimePerCart(e.target.value)}
+              disabled={loading} // 👈 disable while loading
             />
           </div>
         </div>
 
         <div className="flex justify-end mt-4 gap-2">
-          <Button variant="outline" onClick={onClose}>
-            Cancel
-          </Button>
-          <Button onClick={handleSubmit}>
+          <Button onClick={handleSubmit} disabled={loading}>
+            {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
             {initialData ? "Update" : "Save"}
           </Button>
         </div>
