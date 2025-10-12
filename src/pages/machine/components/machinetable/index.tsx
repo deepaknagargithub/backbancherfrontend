@@ -64,6 +64,7 @@ export default function MachineTable({
       enableSort
       enableColumnToggle
       enablePagination
+      headerClassName={""} 
       // onEdit={onEdit}
       // onDelete={onDelete}
     />

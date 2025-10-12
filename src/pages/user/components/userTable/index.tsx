@@ -56,6 +56,7 @@ export default function UserTable({
       enableSort
       enableColumnToggle
       enablePagination
+      headerClassName={""}
     />
   );
 }

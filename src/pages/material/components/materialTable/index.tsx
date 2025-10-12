@@ -58,6 +58,7 @@ export default function MaterialTable({
       enableSort
       enableColumnToggle
       enablePagination
+      headerClassName={""}
     />
   );
 }

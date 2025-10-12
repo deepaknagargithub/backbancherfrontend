@@ -63,7 +63,7 @@ export default function MachineTable({
       enableSearch
       enableSort
       enableColumnToggle
-      // onEdit={onEdit}
+      headerClassName={""} // onEdit={onEdit}
       // onDelete={onDelete}
     />
   );

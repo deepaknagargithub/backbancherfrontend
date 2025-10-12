@@ -1,11 +1,11 @@
 import { lazy } from "react";
 
 //Layouts
-export const AuthLayout = lazy(() => import("@/pages/auth/pages/login"));
+export const AuthLayout = lazy(() => import("@/pages/auth/layout"));
 export const MainLayout = lazy(() => import("@/pages/MainLayout"));
 
 //Auth Pages
-export const Login = lazy(() => import("@/pages/auth/pages/login/index"));
+export const Login = lazy(() => import("@/pages/auth/pages/login"));
 
 //Dashboard Pages
 export const Dashboard = lazy(() => import("@/pages/dashboard"));

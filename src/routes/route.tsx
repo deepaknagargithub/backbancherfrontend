@@ -39,6 +39,13 @@ export const pages: IRoute[] = [
         menu: false,
         element: <Login />,
       },
+      {
+        key: "display",
+        path: "display",
+        name: "display",
+        menu: false,
+        element: <Dashboard />,
+      },
     ],
   },
 

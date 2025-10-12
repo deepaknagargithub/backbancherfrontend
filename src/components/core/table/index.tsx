@@ -50,6 +50,7 @@ const GlobalTable = <T,>({
   onRowClick,
   selectedRowId,
   rowClassName,
+  headerClassName,
 }: GlobalTableProps<T>) => {
   // States
   const [globalFilter, setGlobalFilter] = useState("");
@@ -183,7 +184,7 @@ const GlobalTable = <T,>({
                         ? header.column.getToggleSortingHandler()
                         : undefined
                     }
-                    className={`whitespace-nowrap border-b px-4 py-3 text-left text-white ${
+                    className={`whitespace-nowrap border-b px-4 py-3 text-left text-white ${headerClassName} ${
                       enableSort ? "cursor-pointer" : ""
                     }`}
                   >

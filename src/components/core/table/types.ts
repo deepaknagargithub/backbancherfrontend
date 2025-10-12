@@ -20,6 +20,7 @@ export interface GlobalTableProps<T> {
   onRowClick?: (row: T) => void;
   selectedRowId?: string | null;
   rowClassName?: (row: T) => string;
+  headerClassName: string;
 }
 
 export interface TableActionsProps<T> {
