@@ -28,18 +28,14 @@ const Dashboard = () => {
       header: "Line",
       accessorKey: "machine_name",
       cell: ({ getValue }) => (
-        <span className="font-bold text-sm md:text-2xl">
-          {getValue<string>()}
-        </span>
+        <span className="font-bold ">{getValue<string>()}</span>
       ),
     },
     {
       header: "Material(s) Needed",
       accessorKey: "material_name",
       cell: ({ getValue }) => (
-        <span className="text-3xl break-words md:text-2xl">
-          {getValue<string>()}
-        </span>
+        <span className="break-words ">{getValue<string>()}</span>
       ),
     },
     {
@@ -71,17 +67,17 @@ const Dashboard = () => {
 
   const getRowColor = (row: FactoryDisplayItem) => {
     if (row.machine_status === "Under Maintenance")
-      return "bg-gray-700 text-white border text-4xl";
+      return "bg-gray-700 text-white border text-4xl 2xl:text-2xl";
 
     switch (row.timing_status.color) {
       case "#d9534f":
-        return "bg-red-600 text-white border text-4xl xl:text-2xl";
+        return "bg-red-600 text-white border text-4xl 2xl:text-2xl";
       case "#f0ad4e":
-        return "bg-amber-500 text-white border text-4xl xl:text-2xl";
+        return "bg-amber-500 text-white border text-4xl 2xl:text-2xl";
       case "#5cb85c":
-        return "bg-green-600 text-white border text-4xl xl:text-2xl";
+        return "bg-green-600 text-white border text-4xl 2xl:text-2xl";
       default:
-        return "bg-yellow-400 text-black border text-4xl xl:text-2xl";
+        return "bg-yellow-400 text-black border text-4xl 2xl:text-2xl";
     }
   };
 
@@ -117,7 +113,7 @@ const Dashboard = () => {
       </div>
 
       {/* Table Container */}
-      <div className="w-full max-w-[2560px] bg-white  shadow-2xl overflow-hidden border border-gray-200">
+      <div className="w-full  bg-white  shadow-2xl overflow-hidden border border-gray-200">
         <GlobalTable<FactoryDisplayItem>
           data={mappedData}
           columns={columns}
@@ -129,12 +125,12 @@ const Dashboard = () => {
           enableRowActions={false}
           enableColumnFilters={false}
           rowClassName={getRowColor}
-          headerClassName="text-3xl xl:text-2xl"
+          headerClassName="text-4xl 2xl:text-2xl"
         />
       </div>
 
       {/* Footer */}
-      <div className="text-black  text-4xl xl:text-2xl mt-6 opacity-80">
+      <div className="text-black  text-4xl 2xl:text-2xl mt-6 opacity-80">
         Auto-refresh every 30 seconds
       </div>
     </div>
