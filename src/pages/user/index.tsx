@@ -57,7 +57,7 @@ const UserManagement = () => {
         last_name: user.lastName,
         email: user.email,
         password: user.password,
-        role: "Material-Manager",
+        role: "Material-Handler",
       }).unwrap();
       setOpenAddForm(false);
       refreshUsers();
@@ -139,7 +139,7 @@ const UserManagement = () => {
     <div className="h-[95%] p-6">
       <div className="flex justify-end mb-4">
         <Button onClick={() => setOpenAddForm(true)}>
-          Add Material Manager
+          Add Material Handler
         </Button>
       </div>
 

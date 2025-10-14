@@ -149,7 +149,7 @@ export default function UserDialog({
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="Material-Manager">
-                  Material Manager
+                  Material Handler
                 </SelectItem>
                 <SelectItem value="Admin">Admin</SelectItem>
               </SelectContent>
