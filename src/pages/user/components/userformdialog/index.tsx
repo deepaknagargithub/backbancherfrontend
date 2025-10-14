@@ -148,7 +148,7 @@ export default function UserDialog({
                 <SelectValue placeholder="Select Role" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="Material-Manager">
+                <SelectItem value="Material-Handler">
                   Material Handler
                 </SelectItem>
                 <SelectItem value="Admin">Admin</SelectItem>
