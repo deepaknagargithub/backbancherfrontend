@@ -22,12 +22,12 @@ interface MaterialFormDialogProps {
   initialData?: Material | null;
 }
 
-export default function MaterialFormDialog({
+const MaterialFormDialog = ({
   open,
   onClose,
   onSave,
   initialData,
-}: MaterialFormDialogProps) {
+}: MaterialFormDialogProps) => {
   const [name, setName] = useState("");
   const [timePerCart, setTimePerCart] = useState<string>("0");
   const [loading, setLoading] = useState(false); // 👈 loader state
@@ -104,4 +104,5 @@ export default function MaterialFormDialog({
       </DialogContent>
     </Dialog>
   );
-}
+};
+export default MaterialFormDialog;

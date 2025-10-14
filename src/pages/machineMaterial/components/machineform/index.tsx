@@ -37,7 +37,7 @@ type FormPayload = {
   materials: MaterialEntry[];
 };
 
-export default function MachineFormDialog({
+const MachineFormDialog = ({
   open,
   onClose,
   onSave,
@@ -47,7 +47,7 @@ export default function MachineFormDialog({
   onClose: () => void;
   onSave: (data: FormPayload | MachineMaterialForm | any) => void;
   initialData?: MachineMaterialForm;
-}) {
+}) => {
   // Dummy data
   const dummyMachines: Machine[] = [
     { id: 1, machine_name: "Machine A" },
@@ -254,4 +254,6 @@ export default function MachineFormDialog({
       </DialogContent>
     </Dialog>
   );
-}
+};
+
+export default MachineFormDialog;

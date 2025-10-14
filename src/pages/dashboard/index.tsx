@@ -233,6 +233,9 @@ const Dashboard = () => {
   ];
 
   const getRowColor = (row: FactoryDisplayItem) => {
+    if (row.job_change) {
+      return "bg-red-500 text-white border text-4xl 2xl:text-2xl";
+    }
     if (row.machine_status === "Under Maintenance")
       return "bg-gray-700 text-white border text-4xl 2xl:text-2xl";
 

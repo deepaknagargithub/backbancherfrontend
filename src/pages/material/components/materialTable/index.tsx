@@ -15,13 +15,7 @@ interface MaterialTableProps {
   onDelete: (material: Material) => void;
 }
 
-export default function MaterialTable({
-  data,
-  onEdit,
-  onDelete,
-}: MaterialTableProps) {
-  console.log(data);
-
+const MaterialTable = ({ data, onEdit, onDelete }: MaterialTableProps) => {
   const columns: ColumnDef<Material>[] = [
     {
       accessorKey: "name",
@@ -61,4 +55,6 @@ export default function MaterialTable({
       headerClassName={""}
     />
   );
-}
+};
+
+export default MaterialTable;

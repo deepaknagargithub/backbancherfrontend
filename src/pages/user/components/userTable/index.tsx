@@ -11,12 +11,7 @@ type User = {
   role: string;
 };
 
-export default function UserTable({
-  data,
-  onEdit,
-  onDelete,
-  onChangePassword,
-}: any) {
+const UserTable = ({ data, onEdit, onDelete, onChangePassword }: any) => {
   const columns: ColumnDef<User>[] = [
     { accessorKey: "first_name", header: "First Name" },
     { accessorKey: "last_name", header: "Last Name" },
@@ -59,4 +54,6 @@ export default function UserTable({
       headerClassName={""}
     />
   );
-}
+};
+
+export default UserTable;

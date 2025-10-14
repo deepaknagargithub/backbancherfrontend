@@ -36,7 +36,6 @@ const MachineMaterialManagement = () => {
 
   // ✅ CREATE
   const handleCreate = async (data: MachineMaterial) => {
-    console.log(data);
     try {
       await createMachineMaterial({
         machine_id: data.machine_id,

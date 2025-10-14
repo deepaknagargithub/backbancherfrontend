@@ -25,13 +25,13 @@ interface UserDialogProps {
   initialData?: any; // For edit mode
 }
 
-export default function UserDialog({
+const UserDialog = ({
   open,
   mode,
   onClose,
   onSave,
   initialData,
-}: UserDialogProps) {
+}: UserDialogProps) => {
   const isCreate = mode === "create";
   const isEdit = mode === "edit";
   const isChangePassword = mode === "changePassword";
@@ -181,4 +181,6 @@ export default function UserDialog({
       </DialogContent>
     </Dialog>
   );
-}
+};
+
+export default UserDialog;

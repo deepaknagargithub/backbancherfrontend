@@ -16,11 +16,7 @@ interface MachineTableProps {
   onDelete: (machine: any) => void;
 }
 
-export default function MachineTable({
-  data,
-  onEdit,
-  onDelete,
-}: MachineTableProps) {
+const MachineTable = ({ data, onEdit, onDelete }: MachineTableProps) => {
   const columns: ColumnDef<Machine>[] = [
     {
       accessorKey: "machine_name",
@@ -64,9 +60,11 @@ export default function MachineTable({
       enableSort
       enableColumnToggle
       enablePagination
-      headerClassName={""} 
+      headerClassName={""}
       // onEdit={onEdit}
       // onDelete={onDelete}
     />
   );
-}
+};
+
+export default MachineTable;
