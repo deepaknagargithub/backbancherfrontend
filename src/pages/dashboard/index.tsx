@@ -145,6 +145,8 @@ type FactoryDisplayItem = {
   material_name: string;
   remaining_minutes: number;
   estimated_completion: string;
+  remaining_job_change_time: any;
+  job_change_time: any;
   job_change: boolean;
   machine_status: string;
   timing_status: {
@@ -175,7 +177,7 @@ const Dashboard = () => {
         const { job_change, material_name } = row.original;
         return (
           <span className="break-words">
-            {job_change ? "Job Change" : material_name}
+            {job_change ? "Job Changed" : material_name}
           </span>
         );
       },
@@ -184,9 +186,24 @@ const Dashboard = () => {
       header: "Time Remaining",
       accessorKey: "remaining_minutes",
       cell: ({ row }) => {
-        const { job_change, machine_status, remaining_minutes } = row.original;
+        const {
+          job_change,
+          machine_status,
+          remaining_minutes,
+          remaining_job_change_time,
+        } = row.original;
+        if (job_change) {
+          const val = remaining_job_change_time;
+          if (val >= 60) {
+            const hrs = Math.floor(val / 60);
+            const mins = val % 60;
+            return `${hrs > 0 ? `${hrs} hr ` : ""}${
+              mins > 0 ? `${mins} min` : ""
+            }`;
+          }
+          return `${val} min`;
+        }
 
-        if (job_change) return "Time for Job Change";
         if (machine_status === "Under Maintenance") return "-";
 
         const value = remaining_minutes;
@@ -204,6 +221,11 @@ const Dashboard = () => {
       header: "Time of Request",
       accessorKey: "refill_recorded_at",
       cell: ({ row }) => {
+        const { job_change, job_change_time } = row.original;
+        if (job_change) {
+          const t = job_change_time;
+          return t ? format(new Date(t), "h:mm a") : "-";
+        }
         const time = row.original.refill_recorded_at;
         return time ? format(new Date(time), "h:mm a") : "-";
       },
@@ -246,6 +268,8 @@ const Dashboard = () => {
     machine_name: item.machine_name,
     material_name: item.material_name,
     job_change: item.job_change,
+    job_change_time: item.job_change_time,
+    remaining_job_change_time: item.remaining_job_change_time,
     remaining_minutes: item.timing.remaining_minutes,
     estimated_completion: item.timing.estimated_completion,
     refill_recorded_at: item.timing.refill_recorded_at,
