@@ -25,11 +25,8 @@ type MaterialCart = {
 
 const COLORS = [
   "#FF0000",
-  "#00FF00",
   "#0000FF",
-  "#FFFF00",
-  "#FF00FF",
-  "#00FFFF",
+  "#eddf18",
   "#FFA500",
   "#800080",
   "#008000",

@@ -57,7 +57,7 @@ const UserManagement = () => {
         last_name: user.lastName,
         email: user.email,
         password: user.password,
-        role: "Material-Handler",
+        role: "Material-Manager",
       }).unwrap();
       setOpenAddForm(false);
       refreshUsers();
