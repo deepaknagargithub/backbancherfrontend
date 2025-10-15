@@ -62,9 +62,9 @@ const UserManagement = () => {
       setOpenAddForm(false);
       refreshUsers();
       toast.success("User created");
-    } catch (err) {
+    } catch (err: any) {
       console.error("Error creating user:", err);
-      toast.error("Failed to create user");
+      toast.error(err.data.message || "Failed to create user");
     }
   };
 
@@ -86,9 +86,9 @@ const UserManagement = () => {
       setEditingUser(null);
       refreshUsers();
       toast.success("User updated");
-    } catch (err) {
+    } catch (err: any) {
       console.error("Error updating user:", err);
-      toast.error("Failed to update user");
+      toast.error(err.data.message || "Failed to update user");
     }
   };
 
@@ -105,8 +105,8 @@ const UserManagement = () => {
       try {
         await deleteUser(user.user_id).unwrap();
         refreshUsers();
-      } catch (err) {
-        toast.error("Failed to delete user");
+      } catch (err: any) {
+        toast.error(err.data.message || "Failed to delete user");
       }
       toast.success("Deleted successfully!");
     } else {

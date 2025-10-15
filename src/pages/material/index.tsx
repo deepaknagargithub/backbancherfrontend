@@ -49,8 +49,8 @@ const MaterialMaster = () => {
       });
       setOpenForm(false);
       toast.success("Successfully updated");
-    } catch (error) {
-      toast.error("Failed to update");
+    } catch (error: any) {
+      toast.error(error.data.message || "Failed to update");
     }
   };
 
@@ -64,8 +64,8 @@ const MaterialMaster = () => {
     if (confirmed) {
       try {
         await deleteMaterial(material.material_id);
-      } catch (error) {
-        toast.error("Failed to delete");
+      } catch (error: any) {
+        toast.error(error.data.message || "Failed to delete");
       }
       toast.success("Deleted successfully!");
     } else {

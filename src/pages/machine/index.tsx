@@ -90,9 +90,9 @@ const MachineManagement = () => {
     if (confirmed) {
       try {
         await deleteMachine(machine.machine_id).unwrap();
-      } catch (err) {
+      } catch (err: any) {
         console.error("Failed to delete machine", err);
-        toast.error("Failed to delete machine");
+        toast.error(err.data.message || "Failed to delete machine");
       }
       // perform delete logic here
       toast.success("Deleted successfully!");
