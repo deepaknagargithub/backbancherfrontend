@@ -9,7 +9,7 @@
 //   material_name: string;
 //   remaining_minutes: number;
 //   estimated_completion: string;
-//   job_change: any;
+//   job_change: boolean;
 //   machine_status: string;
 //   timing_status: {
 //     type: string;
@@ -35,16 +35,22 @@
 //     {
 //       header: "Material(s) Needed",
 //       accessorKey: "material_name",
-//       cell: ({ getValue, row }) => (
-//         <span className="break-words ">{getValue<string>()}</span>
-//       ),
+//       cell: ({ row }) => {
+//         const { job_change, material_name } = row.original;
+
+//         return (
+//           <span className="break-words ">
+//             {job_change ? "job changed" : material_name}
+//           </span>
+//         );
+//       },
 //     },
 //     {
 //       header: "Time Remaining",
 //       accessorKey: "remaining_minutes",
 //       cell: ({ row }) => {
 //         const value = row.original.remaining_minutes;
-//         console.log(row.original);
+
 //         if (row.original.job_change === true) return "-";
 //         if (row.original.machine_status === "Under Maintenance") return "-";
 
@@ -101,7 +107,7 @@
 //   const mappedData: FactoryDisplayItem[] = rawData.map((item: any) => ({
 //     machine_material_id: item.machine_material_id,
 //     machine_name: item.machine_name,
-//     material_name: item.material_name,
+//     material_name: item.material_name || " ",
 //     job_change: item.job_change,
 //     remaining_minutes: item.timing.remaining_minutes,
 //     estimated_completion: item.timing.estimated_completion,
@@ -174,7 +180,10 @@ const Dashboard = () => {
       header: "Material(s) Needed",
       accessorKey: "material_name",
       cell: ({ row }) => {
-        const { job_change, material_name } = row.original;
+        const { job_change, material_name, machine_status } = row.original;
+        if (machine_status === "Under Maintenance") {
+          return "-";
+        }
         return (
           <span className="break-words">
             {job_change ? "Job Changed" : material_name}
@@ -192,6 +201,7 @@ const Dashboard = () => {
           remaining_minutes,
           remaining_job_change_time,
         } = row.original;
+
         if (job_change) {
           const val = remaining_job_change_time;
           if (val >= 60) {
@@ -222,6 +232,7 @@ const Dashboard = () => {
       accessorKey: "refill_recorded_at",
       cell: ({ row }) => {
         const { job_change, job_change_time } = row.original;
+        console.log(row.original)
         if (job_change) {
           const t = job_change_time;
           return t ? format(new Date(t), "h:mm a") : "-";
@@ -233,9 +244,6 @@ const Dashboard = () => {
   ];
 
   const getRowColor = (row: FactoryDisplayItem) => {
-    if (row.job_change) {
-      return "bg-red-500 text-white border text-4xl 2xl:text-2xl";
-    }
     if (row.machine_status === "Under Maintenance")
       return "bg-gray-700 text-white border text-4xl 2xl:text-2xl";
 
@@ -247,7 +255,7 @@ const Dashboard = () => {
       case "#5cb85c":
         return "bg-green-600 text-white border text-4xl 2xl:text-2xl";
       default:
-        return "bg-yellow-400 text-black border text-4xl 2xl:text-2xl";
+        return "bg-yellow-400 text-white border text-4xl 2xl:text-2xl";
     }
   };
 
@@ -268,12 +276,12 @@ const Dashboard = () => {
   const rawData = data?.data || [];
   const mappedData: FactoryDisplayItem[] = rawData.map((item: any) => ({
     machine_material_id: item.machine_material_id,
-    machine_name: item.machine_name,
-    material_name: item.material_name,
+    machine_name: item.machine_name || " ",
+    material_name: item.material_name || " ",
     job_change: item.job_change,
     job_change_time: item.job_change_time,
     remaining_job_change_time: item.remaining_job_change_time,
-    remaining_minutes: item.timing.remaining_minutes,
+    remaining_minutes: item.timing.remaining_minutes || " ",
     estimated_completion: item.timing.estimated_completion,
     refill_recorded_at: item.timing.refill_recorded_at,
     machine_status: item.machine_status,
