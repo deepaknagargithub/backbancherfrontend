@@ -182,7 +182,7 @@ const Dashboard = () => {
       cell: ({ row }) => {
         const { job_change, material_name, machine_status } = row.original;
         if (machine_status === "Under Maintenance") {
-          return "-";
+          return "Under Maintenance";
         }
         return (
           <span className="break-words">
@@ -283,7 +283,7 @@ const Dashboard = () => {
     remaining_job_change_time: item.remaining_job_change_time,
     remaining_minutes: item.timing.remaining_minutes || " ",
     estimated_completion: item.timing.estimated_completion,
-    refill_recorded_at: item.timing.refill_recorded_at,
+    refill_recorded_at: item.timing.refill_recorded_at || 0,
     machine_status: item.machine_status,
     timing_status: item.timing.status,
   }));
