@@ -11,7 +11,7 @@ import { useState } from "react";
 import toast from "react-hot-toast";
 
 const MaterialMaster = () => {
-  const { data: materials, isLoading } = useGetMaterialsQuery();
+  const { data: materials, isLoading } = useGetMaterialsQuery<any>();
   const [createMaterial] = useCreateMaterialMutation();
   const [updateMaterial] = useUpdateMaterialMutation();
   const [deleteMaterial] = useDeleteMaterialMutation();
@@ -21,12 +21,23 @@ const MaterialMaster = () => {
 
   // 🔹 Separate handlers
   const handleCreate = async (material: any) => {
+    // Check for duplicates
+
+    const exists = materials?.data?.some(
+      (m: any) => m.name?.toLowerCase() === material.name?.toLowerCase()
+    );
+
+    if (exists) {
+      toast.error("Material already exists");
+      return;
+    }
+
     try {
-      await createMaterial(material);
+      await createMaterial(material).unwrap();
       setOpenForm(false);
-      toast.success("Created successfully");
-    } catch (error) {
-      toast.error("Failed to create");
+      toast.success("Material Created Successfully");
+    } catch (error: any) {
+      toast.error(error?.data?.message || "Failed to create material");
     }
   };
 

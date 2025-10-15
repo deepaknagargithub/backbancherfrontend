@@ -1,6 +1,6 @@
 import { createApi } from "@reduxjs/toolkit/query/react";
 import { customBaseQuery } from "@/utils/customBaseQuery";
-import { Material } from "./types";
+import { CreateMaterialResponse, Material } from "./types";
 
 export const materialApi = createApi({
   reducerPath: "materialApi",
@@ -15,7 +15,7 @@ export const materialApi = createApi({
       query: (id) => `api/v1/materials/${id}`,
       providesTags: (_res, _err, id) => [{ type: "Material", id }],
     }),
-    createMaterial: builder.mutation<Material, Partial<Material>>({
+    createMaterial: builder.mutation<CreateMaterialResponse, any>({
       query: (body) => ({
         url: "api/v1/materials",
         method: "POST",

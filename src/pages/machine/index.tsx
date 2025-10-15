@@ -43,21 +43,27 @@ const MachineManagement = () => {
     machine_name: string;
     color: string;
   }) => {
+    const exists = machinesData.data.some(
+      (m: any) =>
+        m.machine_name.toLowerCase() === machine.machine_name.toLowerCase()
+    );
+    if (exists) {
+      toast.error("Machine already exists");
+      return;
+    }
     try {
       const res: any = await createMachine(machine).unwrap();
       // res.machine_id from backend
       toast.success("Created successfully!");
       return { id: res.data?.machine_id };
-    } catch (err) {
-      console.error("Failed to create machine", err);
-      toast.error("Failed to Create Machine");
+    } catch (err: any) {
+      toast.error(err.data.message || "Failed to create machine");
       return { id: null };
     }
   };
 
   // ---- Step 2: Save materials ----
   const handleEditMachine = async (machine: any) => {
-    console.log(machine);
     try {
       await updateMachine({
         id: editingMachine?.machine_id,
@@ -66,8 +72,8 @@ const MachineManagement = () => {
       setOpenForm(false); // close dialog after saving
       toast.success("Updated Successfully!");
       refetch();
-    } catch (err) {
-      console.error("Failed to update machine", err);
+    } catch (err: any) {
+      console.error(err.data.message || "Failed to update machine");
     }
   };
 
