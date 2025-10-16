@@ -23,8 +23,13 @@ const MaterialMaster = () => {
   const handleCreate = async (material: any) => {
     // Check for duplicates
 
+    const normalize = (name: string) =>
+      name.trim().replace(/\s+/g, " ").toLowerCase();
+
+    const newName = normalize(material.name);
+
     const exists = materials?.data?.some(
-      (m: any) => m.name?.toLowerCase() === material.name?.toLowerCase()
+      (m: any) => m.name?.toLowerCase() === newName
     );
 
     if (exists) {
@@ -33,7 +38,10 @@ const MaterialMaster = () => {
     }
 
     try {
-      await createMaterial(material).unwrap();
+      await createMaterial({
+        ...material,
+        name: material.name.trim(),
+      }).unwrap();
       setOpenForm(false);
       toast.success("Material Created Successfully");
     } catch (error: any) {

@@ -43,16 +43,22 @@ const MachineManagement = () => {
     machine_name: string;
     color: string;
   }) => {
+    const normalize = (name: string) =>
+      name.trim().replace(/\s+/g, " ").toLowerCase();
+
+    const newName = normalize(machine.machine_name);
     const exists = machinesData.data.some(
-      (m: any) =>
-        m.machine_name.toLowerCase() === machine.machine_name.toLowerCase()
+      (m: any) => m.machine_name.toLowerCase() === newName
     );
     if (exists) {
       toast.error("Machine already exists");
       return;
     }
     try {
-      const res: any = await createMachine(machine).unwrap();
+      const res: any = await createMachine({
+        ...machine,
+        machine_name: machine.machine_name.trim(),
+      }).unwrap();
       // res.machine_id from backend
       toast.success("Created successfully!");
       return { id: res.data?.machine_id };
